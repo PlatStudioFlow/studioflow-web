@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Conteúdo — Studio Reino</title>
 <link rel="icon" href="assets/logo-small.png">
@@ -78,6 +79,7 @@
 
 <script type="module">
   import { supabase } from './js/supabase-client.js?v=5';
+  import { gerarSugestoes, gerar30Dias } from './js/conteudo-modelos.js?v=1';
   import { ensureProfileAndTenant, isTenantActiveNow } from './js/auth.js?v=6';
   import { fmtDate } from './js/utils.js?v=6';
 
@@ -97,22 +99,36 @@
 
   function escapeHtml(str) { const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
 
-  // ---------- Geração de conteúdo com IA (Edge Function gerar-conteudo) ----------
+  // ---------- Geração de conteúdo (IA quando ligada; senão, modelos prontos) ----------
   const CONTENT_TYPES = ['Reels', 'Stories', 'Carrossel', 'Legenda', 'Título', 'CTA', 'Bastidores', 'Depoimento', 'Anúncio', 'Sequência de Stories'];
 
-  async function gerarComIA(jobId, modo) {
-    const { data, error } = await supabase.functions.invoke('gerar-conteudo', {
-      body: { job_id: jobId, modo },
-    });
-    if (error) throw error;
-    if (data?.error) throw new Error(data.error);
-    return data;
+  // Tenta a IA (função "gerar-conteudo" no Supabase). Se ela não estiver
+  // publicada ou falhar, usa os modelos prontos do sistema — o botão nunca quebra.
+  let iaIndisponivel = false;
+  async function gerarComIA(job, modo) {
+    if (!iaIndisponivel) {
+      try {
+        const { data, error } = await supabase.functions.invoke('gerar-conteudo', { body: { job_id: job.id, modo } });
+        if (!error && data && !data.error) { origem('ia'); return data; }
+        console.warn('IA indisponível, usando modelos prontos:', error || data?.error);
+      } catch (e) { console.warn('IA indisponível, usando modelos prontos:', e); }
+      iaIndisponivel = true;
+    }
+    origem('modelos');
+    return modo === 'sugestoes' ? gerarSugestoes(job) : gerar30Dias(job);
+  }
+  let ultimaOrigem = 'modelos';
+  function origem(o) { ultimaOrigem = o; }
+  function seloOrigem() {
+    return ultimaOrigem === 'ia'
+      ? '<span class="count" title="Gerado com IA">IA</span>'
+      : '<span class="count" title="Gerado pelos modelos prontos do sistema. Clique de novo para outras ideias.">modelos · clique de novo para variar</span>';
   }
 
   // ---------- Carrega jobs para o seletor ----------
   let jobsCache = [];
   async function carregarJobs() {
-    const { data: jobs } = await supabase.from('jobs').select('id, tipo_trabalho, data_evento, clients(nome)').order('created_at', { ascending: false });
+    const { data: jobs } = await supabase.from('jobs').select('id, tipo_trabalho, data_evento, local, clients(nome)').order('created_at', { ascending: false });
     jobsCache = jobs || [];
     const sel = document.getElementById('sel-job');
     sel.innerHTML = jobsCache.length
@@ -142,12 +158,12 @@
     const outputEl = document.getElementById('area-output');
 
     setBotoesDesabilitados(true);
-    outputEl.innerHTML = `<div class="pipeline-empty">Gerando sugestões com IA...</div>`;
+    outputEl.innerHTML = `<div class="pipeline-empty">Gerando sugestões...</div>`;
 
     try {
-      const { sugestoes } = await gerarComIA(job.id, 'sugestoes');
+      const { sugestoes } = await gerarComIA(job, 'sugestoes');
       outputEl.innerHTML = `
-        <h2 class="section-title">Sugestões para ${escapeHtml(clienteNome)} <span class="count">${escapeHtml(job.tipo_trabalho || '')}</span></h2>
+        <h2 class="section-title">Sugestões para ${escapeHtml(clienteNome)} <span class="count">${escapeHtml(job.tipo_trabalho || '')}</span> ${seloOrigem()}</h2>
         <div class="conteudo-grid">
           ${CONTENT_TYPES.map(ct => `
             <div class="conteudo-card">
@@ -171,10 +187,10 @@
     const outputEl = document.getElementById('area-output');
 
     setBotoesDesabilitados(true);
-    outputEl.innerHTML = `<div class="pipeline-empty">Gerando plano de 30 dias com IA... isso pode levar alguns segundos.</div>`;
+    outputEl.innerHTML = `<div class="pipeline-empty">Gerando plano de 30 dias...</div>`;
 
     try {
-      const { dias: diasIA } = await gerarComIA(job.id, '30dias');
+      const { dias: diasIA } = await gerarComIA(job, '30dias');
       const start = job.data_evento ? new Date(job.data_evento + 'T00:00:00') : new Date();
       const dias = diasIA.map((d, i) => {
         const date = new Date(start.getTime() + i * 24 * 60 * 60 * 1000);
@@ -183,7 +199,7 @@
       });
 
       outputEl.innerHTML = `
-        <h2 class="section-title">30 dias de conteúdo — ${escapeHtml(clienteNome)} <span class="count">${escapeHtml(job.tipo_trabalho || '')}</span></h2>
+        <h2 class="section-title">30 dias de conteúdo — ${escapeHtml(clienteNome)} <span class="count">${escapeHtml(job.tipo_trabalho || '')}</span> ${seloOrigem()}</h2>
         <div class="list-card" style="padding:6px 10px;">
           ${dias.map(d => `
             <div class="dia-row">

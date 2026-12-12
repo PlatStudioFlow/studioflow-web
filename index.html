@@ -2,10 +2,138 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex, nofollow">
-<title>Studio Reino</title>
-<meta http-equiv="refresh" content="0; url=login.html">
-<script>location.replace('login.html');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Reino — Fotografia, audiovisual e tecnologia</title>
+<meta name="description" content="Studio Reino reúne a LucasM. Fotografia & AudioVisual e a Reino Tech, em Volta Redonda/RJ: fotos e vídeos para eventos e empresas, e sistemas e sites sob medida.">
+<link rel="canonical" href="https://studioreino.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://studioreino.com.br/">
+<meta property="og:title" content="Studio Reino — Fotografia, audiovisual e tecnologia">
+<meta property="og:description" content="Fotos e vídeos que contam histórias, e sistemas que organizam negócios. Volta Redonda/RJ.">
+<meta property="og:image" content="https://studioreino.com.br/assets/og/studioreino.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0E1F">
+<link rel="icon" href="assets/logo-small.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0B0E1F; --card: #12162B; --line: #232842; --ink: #F1F2F8; --soft: #A7A3B3; --blue: #2E86DE; --blue-l: #6FA0F5; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: radial-gradient(1100px 520px at 85% -10%, rgba(46,134,222,.20), transparent 60%), var(--bg);
+    color: var(--ink); font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif; min-height: 100vh;
+    display: flex; flex-direction: column;
+  }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  header { padding: 22px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .marca img { width: 40px; height: 40px; border-radius: 10px; }
+  .marca b { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+  .marca b span { color: var(--blue-l); }
+  .entrar { font-size: 13.5px; font-weight: 600; color: var(--soft); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; transition: .2s; }
+  .entrar:hover { color: var(--ink); border-color: var(--blue-l); }
+
+  .hero { padding: 56px 0 40px; }
+  .rotulo { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--blue-l); display: flex; align-items: center; gap: 10px; }
+  .rotulo::before { content: ''; width: 28px; height: 2px; background: var(--blue); }
+  h1 { font-size: clamp(32px, 5.4vw, 56px); line-height: 1.07; letter-spacing: -.025em; font-weight: 800; margin: 16px 0 18px; max-width: 820px; }
+  h1 em { font-style: normal; color: var(--blue-l); }
+  .sub { font-size: clamp(15px, 1.8vw, 18px); line-height: 1.6; color: var(--soft); max-width: 640px; margin: 0; }
+
+  .cartoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 20px 0 70px; }
+  @media (max-width: 760px) { .cartoes { grid-template-columns: 1fr; } .hero { padding-top: 30px; } }
+  .cartao {
+    display: flex; flex-direction: column; text-decoration: none; background: var(--card);
+    border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .cartao:hover { transform: translateY(-4px); border-color: rgba(111,160,245,.55); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  .cartao .img { aspect-ratio: 1200 / 630; background: #070915 center/cover no-repeat; border-bottom: 1px solid var(--line); }
+  .cartao .corpo { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+  .cartao .tag { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+  .cartao h2 { font-size: 23px; font-weight: 800; letter-spacing: -.01em; margin: 6px 0 8px; }
+  .cartao p { font-size: 14.5px; line-height: 1.6; color: var(--soft); margin: 0 0 20px; flex: 1; }
+  .cartao .ir { font-size: 14.5px; font-weight: 700; color: var(--blue-l); display: inline-flex; align-items: center; gap: 8px; }
+  .cartao .ir svg { width: 18px; height: 18px; transition: transform .2s; }
+  .cartao:hover .ir svg { transform: translateX(4px); }
+
+  footer { margin-top: auto; border-top: 1px solid var(--line); padding: 22px 0 28px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
+  footer nav { display: flex; gap: 18px; }
+  footer nav a { text-decoration: none; font-weight: 600; }
+  footer nav a:hover { color: var(--ink); }
+</style>
 </head>
-<body><a href="login.html">Entrar no Studio Reino</a></body>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="./" aria-label="Studio Reino">
+      <img src="assets/logo.png" alt="">
+      <b>Studio<span>Reino</span></b>
+    </a>
+    <a class="entrar" id="entrar" href="login.html">Entrar</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="rotulo">Volta Redonda · RJ</div>
+    <h1>Imagens que contam histórias. <em>Tecnologia</em> que organiza negócios.</h1>
+    <p class="sub">O Studio Reino reúne a LucasM. Fotografia &amp; AudioVisual e a Reino Tech. Escolha por onde começar.</p>
+  </section>
+
+  <section class="cartoes">
+    <a class="cartao" href="lucasmendesfotografia/">
+      <div class="img" style="background-image:url('assets/og/lucasmendesfotografia.jpg')"></div>
+      <div class="corpo">
+        <div class="tag">Fotografia &amp; audiovisual</div>
+        <h2>LucasM. Fotografia</h2>
+        <p>Fotos e vídeos para eventos sociais, empresas e ensaios, além de conteúdo semanal para as redes sociais do seu negócio.</p>
+        <span class="ir">Ver portfólio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a class="cartao" href="tech/">
+      <div class="img" style="background-image:url('assets/og/reinotech.jpg')"></div>
+      <div class="corpo">
+        <div class="tag">Tecnologia</div>
+        <h2>Reino Tech</h2>
+        <p>Sistemas de gestão, sites e aplicações web sob medida para organizar processos e fazer o seu negócio crescer.</p>
+        <span class="ir">Conhecer a Reino Tech
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano">2026</span> Studio Reino</span>
+    <nav>
+      <a href="https://wa.me/5524992938680?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Studio%20Reino." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://instagram.com/_lucasmfotografia" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  // Se você já está logado neste aparelho, o botão leva direto ao sistema
+  try {
+    const logado = Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k));
+    if (logado) {
+      const b = document.getElementById('entrar');
+      b.textContent = 'Abrir o sistema';
+      b.href = 'dashboard.html';
+    }
+  } catch (e) { /* navegador sem acesso ao armazenamento: mantém "Entrar" */ }
+</script>
+</body>
 </html>

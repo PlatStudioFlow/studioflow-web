@@ -1,0 +1,7 @@
+# Studio Reino
+# O Google pode mostrar a página inicial, o portfólio e a Reino Tech.
+# As páginas do sistema têm "noindex" e ficam fora da busca.
+User-agent: *
+Allow: /
+
+Sitemap: https://studioreino.com.br/sitemap.xml
