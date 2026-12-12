@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reino Tech | Sistemas, sites e aplicações web sob medida</title>
+<meta name="description" content="A Reino Tech desenvolve sistemas de gestão, sites e aplicações web personalizados para organizar o seu negócio. Fale com a gente e solicite um orçamento.">
+<meta property="og:title" content="Reino Tech | Tecnologia com propósito">
+<meta property="og:description" content="Sistemas, sites e aplicações web sob medida para facilitar processos e organizar o seu negócio.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080D16">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080D16;--bg2:#0C1320;--blue:#087BDB;--blue2:#3FA2F5;--white:#F5F7FA;--silver:#AAB6C8;--line:rgba(170,182,200,.14);--wa:#25D366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1160px,100% - 40px);margin:0 auto}
+h1,h2,h3{font-family:Montserrat,sans-serif;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(30px,5vw,48px);font-weight:800;margin-bottom:16px}
+.b{background:linear-gradient(92deg,var(--blue2),var(--blue) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue2);margin-bottom:18px}
+.kicker:before{content:"";width:30px;height:2px;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.lead{color:var(--silver);font-size:clamp(17px,2.2vw,19px);max-width:640px}
+section{padding:90px 0;position:relative}
+.center{text-align:center}.center .lead{margin:0 auto}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* bg */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(900px 600px at 90% -10%,rgba(8,123,219,.28),transparent 60%),radial-gradient(700px 600px at -10% 60%,rgba(8,123,219,.12),transparent 60%),var(--bg)}
+.bgfx:after{content:"";position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(170,182,200,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(170,182,200,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 20%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 70% 20%,#000,transparent 75%)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 28px;border-radius:100px;font-family:Montserrat;font-weight:700;font-size:16px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:linear-gradient(95deg,var(--blue),#2B95EE);color:#fff;box-shadow:0 14px 40px rgba(8,123,219,.45),inset 0 0 0 1px rgba(255,255,255,.12)}
+.btn-p:hover{box-shadow:0 18px 50px rgba(8,123,219,.6)}
+.btn-g{border:1.5px solid var(--line);color:var(--white);background:rgba(20,30,46,.5)}
+.btn-g:hover{border-color:var(--blue)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(8,13,22,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:12px;font-family:Montserrat;font-weight:800;letter-spacing:.18em;font-size:16px}
+.brand img{height:38px}
+.brand b{color:var(--blue)}
+.nav-links{display:flex;gap:28px;font-size:15px;color:var(--silver)}
+.nav-links a:hover{color:var(--white)}
+nav .btn{padding:11px 20px;font-size:14px}
+@media(max-width:860px){.nav-links{display:none}}
+
+/* hero */
+.hero{padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;margin-bottom:22px}
+.hero .lead{margin-bottom:34px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:var(--silver);font-size:14.5px}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--blue2)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding:44px 0 70px}}
+
+/* mockup */
+.mock{position:relative;padding:10px 0 30px}
+.laptop .lid{background:#0B111B;border:10px solid #1B2433;border-bottom-width:14px;border-radius:20px 20px 4px 4px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 0 0 1px #2E3A4E,0 40px 100px rgba(8,123,219,.25),0 30px 60px rgba(0,0,0,.6)}
+.laptop .base{height:16px;margin:0 -6%;border-radius:3px 3px 24px 24px;background:linear-gradient(180deg,#C9D2DF,#8995A8 55%,#4E596B)}
+.ui{display:flex;height:100%;font-size:10px}
+.ui .side{width:25%;background:#0E1623;border-right:1px solid rgba(170,182,200,.1);padding:14px 10px}
+.ui .lg{display:flex;align-items:center;gap:6px;font-family:Montserrat;font-weight:800;font-size:11px;margin-bottom:14px}
+.ui .lg img{height:16px}
+.ui .it{display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:6px;color:var(--silver);margin-bottom:3px}
+.ui .it.on{background:rgba(8,123,219,.2);color:#fff}
+.ui .it i{width:10px;height:10px;border-radius:3px;background:rgba(63,162,245,.6)}
+.ui .main{flex:1;padding:14px 16px;background:#0A101A}
+.ui .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ui .top b{font-family:Montserrat;font-size:13px}
+.ui .top span{background:var(--blue);padding:5px 9px;border-radius:6px;font-weight:700;font-size:9px}
+.bar{height:6px;border-radius:4px;background:rgba(170,182,200,.18)}
+.bar.bl{background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.cardm{background:#111A28;border:1px solid rgba(170,182,200,.1);border-radius:8px;padding:9px}
+.chart{height:38%;display:flex;align-items:flex-end;gap:7px;padding:10px}
+.chart i{flex:1;border-radius:4px 4px 1px 1px;background:linear-gradient(180deg,var(--blue2),rgba(8,123,219,.2));animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(.1);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+.phone{position:absolute;right:-6px;bottom:0;width:30%;aspect-ratio:9/19;border-radius:28px;background:#0A101A;border:7px solid #1B2433;overflow:hidden;box-shadow:0 0 0 1px #3A475C,0 30px 80px rgba(8,123,219,.35),0 20px 50px rgba(0,0,0,.6);padding:22px 9px 9px}
+.phone .hd{height:56px;border-radius:12px;background:linear-gradient(130deg,var(--blue),#0A3D6E);margin-bottom:8px;padding:9px}
+.phone .gr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.phone .gr div{height:36px;border-radius:8px;background:#111A28;border:1px solid rgba(170,182,200,.1)}
+.float{position:absolute;left:-30px;bottom:70px;display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:14px;background:rgba(17,26,40,.92);border:1px solid rgba(8,123,219,.5);font-size:13px;font-weight:600;box-shadow:0 20px 40px rgba(0,0,0,.4);animation:fl 5s ease-in-out infinite}
+.float svg{width:20px;height:20px;color:var(--blue2)}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:600px){.float{display:none}.phone{right:0}.laptop{margin:0 6%}.brand{font-size:14px;gap:9px}.brand img{height:32px}nav .btn{padding:10px 16px;font-size:13px}}
+
+/* glass cards */
+.glass{background:linear-gradient(160deg,rgba(25,38,58,.75),rgba(12,19,31,.9));border:1px solid var(--line);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.ibox{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--blue2);background:linear-gradient(150deg,rgba(8,123,219,.28),rgba(8,123,219,.05));border:1px solid rgba(8,123,219,.45);flex:none}
+
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.pain{padding:24px;display:flex;flex-direction:column;gap:14px;font-weight:600;font-size:16.5px}
+.pain svg{color:#FF8A8A}
+.pain small{display:block;font-weight:400;color:var(--silver);font-size:14.5px;margin-top:4px}
+.answer{margin-top:28px;padding:26px 30px;display:flex;align-items:center;gap:20px;border-color:rgba(8,123,219,.5);background:linear-gradient(120deg,rgba(8,123,219,.2),rgba(12,19,31,.9));font-size:18px}
+.answer b{font-family:Montserrat}
+@media(max-width:900px){.pains{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.pains{grid-template-columns:1fr}.answer{flex-direction:column;align-items:flex-start}}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+.svc{padding:32px;transition:border-color .3s,transform .3s}
+.svc:hover{border-color:rgba(8,123,219,.6);transform:translateY(-3px)}
+.svc h3{font-size:22px;margin:20px 0 10px}
+.svc p{color:var(--silver);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:100px;border:1px solid var(--line);color:var(--white);background:rgba(20,30,46,.6)}
+.svc.hl{border-color:rgba(8,123,219,.55);background:linear-gradient(150deg,rgba(8,123,219,.22),rgba(12,19,31,.92))}
+@media(max-width:760px){.services{grid-template-columns:1fr}}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.proj{padding:26px;display:flex;gap:18px;align-items:flex-start}
+.proj h3{font-size:18px;margin-bottom:6px;line-height:1.25}
+.proj p{color:var(--silver);font-size:15px}
+.proj.big{grid-column:span 3;align-items:center;border-color:rgba(8,123,219,.5)}
+.proj.big .tagline{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--blue2);margin-bottom:6px}
+@media(max-width:900px){.projects{grid-template-columns:1fr 1fr}.proj.big{grid-column:span 2}}
+@media(max-width:560px){.projects{grid-template-columns:1fr}.proj.big{grid-column:span 1;flex-direction:column;align-items:flex-start}}
+
+/* steps */
+.steps{margin-top:50px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
+.steps:before{content:"";position:absolute;top:34px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,rgba(8,123,219,.2),var(--blue),rgba(8,123,219,.2))}
+.step{text-align:center;position:relative}
+.step .n{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0D1A2B;border:1px solid rgba(8,123,219,.6);color:var(--blue2);box-shadow:0 0 30px rgba(8,123,219,.25)}
+.step small{display:block;font-weight:700;letter-spacing:.18em;color:var(--blue2);font-size:12px;margin-bottom:6px}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{color:var(--silver);font-size:14.5px}
+.step.sup .n{background:linear-gradient(150deg,var(--blue),#0A5FA8);color:#fff}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:0}.steps:before{left:33px;right:auto;top:30px;bottom:30px;width:2px;height:auto;background:linear-gradient(180deg,var(--blue),rgba(8,123,219,.2))}
+ .step{display:grid;grid-template-columns:68px 1fr;gap:0 20px;text-align:left;padding-bottom:30px}.step .n{margin:0;grid-row:span 3}}
+
+/* differentials */
+.diffs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.diff{padding:26px}
+.diff h3{font-size:18px;margin:16px 0 8px}
+.diff p{color:var(--silver);font-size:15px}
+@media(max-width:900px){.diffs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.diffs{grid-template-columns:1fr}}
+.highlight{display:flex;align-items:center;gap:26px;padding:34px;margin-top:18px;border-color:rgba(8,123,219,.55);background:linear-gradient(120deg,rgba(8,123,219,.24),rgba(12,19,31,.92))}
+.highlight .big{font-family:Montserrat;font-weight:800;font-size:64px;line-height:1;color:#fff}
+.highlight .big small{display:block;font-size:16px;letter-spacing:.2em;color:var(--blue2)}
+.highlight p{color:var(--silver);font-size:16.5px}.highlight p b{color:#fff}
+@media(max-width:560px){.highlight{flex-direction:column;align-items:flex-start}}
+
+/* form */
+.lead-box{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;padding:46px;align-items:start;border-color:rgba(8,123,219,.45)}
+.lead-box ul{list-style:none;margin-top:26px;display:grid;gap:14px}
+.lead-box li{display:flex;gap:12px;color:var(--silver)}
+.lead-box li svg{color:var(--blue2);width:22px;height:22px;margin-top:2px}
+form{display:grid;gap:14px}
+label{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--silver);display:block;margin-bottom:7px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--white);background:#0B1320;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{resize:vertical;min-height:110px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23AAB6C8' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn-wa{background:var(--wa);color:#06260F;box-shadow:0 14px 40px rgba(37,211,102,.3)}
+.form-note{font-size:13px;color:var(--silver);text-align:center}
+@media(max-width:860px){.lead-box{grid-template-columns:1fr;padding:28px 22px}.row2{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px;margin:44px auto 0;display:grid;gap:12px}
+details{padding:0 26px;border-radius:18px}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-family:Montserrat;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:26px;color:var(--blue2);transition:transform .2s;flex:none}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--silver);padding-bottom:22px;font-size:16px}
+
+/* final */
+.final{padding:110px 0;text-align:center;overflow:hidden}
+.final:before{content:"";position:absolute;left:50%;top:50%;width:800px;height:800px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(8,123,219,.28),transparent 62%);z-index:-1}
+.final img{height:120px;margin:0 auto 30px;filter:drop-shadow(0 0 30px rgba(8,123,219,.5))}
+.final h2{font-size:clamp(34px,6vw,58px)}
+.final .lead{margin:0 auto 36px}
+.contact-line{margin-top:22px;color:var(--silver);font-size:15px}
+.contact-line b{color:var(--white)}
+footer{border-top:1px solid var(--line);padding:34px 0 110px;color:var(--silver);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+/* whatsapp float */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(37,211,102,.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+.wa-float:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.8 12.3 3 3 5.4-6.2"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3.2 3.2 3.2 15.8 0 19M12 2.5c-3.2 3.2-3.2 15.8 0 19"/></symbol>
+ <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13.5 2 4 13.5h7.5L10.5 22 20 10.5h-7.5z"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="16" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="17" cy="18" r="2.4"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5"/></symbol>
+ <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M9 10h6M9 14h6M9 18h3"/></symbol>
+ <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.3A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="17" y="14" width="4.5" height="6.5" rx="1.5"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2.5 21.5 7.5 12 12.5 2.5 7.5z"/><path d="m2.5 12 9.5 5 9.5-5M2.5 16.5l9.5 5 9.5-5"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9C20 15.4 12 20 12 20z"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2.5L9 3.5h6L16.5 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M20 19v2.5H6.5M12 6.5v7M9.2 9h5.6"/></symbol>
+ <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 12.5h18"/></symbol>
+ <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.5 3h11L22 9l-10 12L2 9z"/><path d="M2 9h20M9.5 3l-2 6L12 21l4.5-12-2-6"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4.5" rx="1"/><path d="M5 12.5V21h14v-8.5M12 8v13M12 8C10.5 4 6.5 3.5 6.5 6c0 2 3.5 2 5.5 2 2 0 5.5 0 5.5-2 0-2.5-4-2-5.5 2z"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+</svg>
+
+<nav>
+ <div class="wrap">
+  <a href="#topo" class="brand"><img src="assets/logo.png" alt="Reino Tech">REINO <b>TECH</b></a>
+  <div class="nav-links"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
+  <a class="btn btn-p" href="#orcamento">Pedir orçamento</a>
+ </div>
+</nav>
+
+<header class="hero" id="topo">
+ <div class="wrap">
+  <div class="rv">
+   <div class="kicker">Tecnologia com propósito</div>
+   <h1>Seu negócio organizado em um <span class="b">sistema feito para ele.</span></h1>
+   <p class="lead">A Reino Tech desenvolve sistemas de gestão, sites e aplicações web sob medida. Saia das planilhas, cadernos e conversas perdidas e tenha tudo em um só lugar, do jeito que a sua empresa funciona.</p>
+   <div class="hero-ctas">
+    <a class="btn btn-p" href="#orcamento">Quero um orçamento <svg class="i" style="width:20px;height:20px"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-g" href="#como-funciona">Ver como funciona</a>
+   </div>
+   <div class="trust">
+    <span><svg class="i"><use href="#i-check"/></svg>Projeto sob medida</span>
+    <span><svg class="i"><use href="#i-check"/></svg>4 meses de suporte inicial</span>
+    <span><svg class="i"><use href="#i-check"/></svg>Funciona no computador e no celular</span>
+   </div>
+  </div>
+  <div class="mock rv" aria-hidden="true">
+   <div class="laptop">
+    <div class="lid">
+     <div class="ui">
+      <div class="side"><div class="lg"><img src="assets/logo.png" alt="">Sua Empresa</div>
+       <div class="it on"><i></i>Painel</div><div class="it"><i></i>Clientes</div><div class="it"><i></i>Vendas</div><div class="it"><i></i>Pedidos</div><div class="it"><i></i>Estoque</div><div class="it"><i></i>Financeiro</div></div>
+      <div class="main">
+       <div class="top"><b>Painel</b><span>+ Novo pedido</span></div>
+       <div class="kpis"><div class="cardm"><div class="bar" style="width:55%;margin-bottom:8px"></div><div class="bar bl" style="width:70%;height:10px"></div></div><div class="cardm"><div class="bar" style="width:45%;margin-bottom:8px"></div><div class="bar bl" style="width:50%;height:10px"></div></div><div class="cardm"><div class="bar" style="width:60%;margin-bottom:8px"></div><div class="bar bl" style="width:80%;height:10px"></div></div></div>
+       <div class="cardm chart"><i style="height:40%;animation-delay:.1s"></i><i style="height:55%;animation-delay:.2s"></i><i style="height:48%;animation-delay:.3s"></i><i style="height:70%;animation-delay:.4s"></i><i style="height:62%;animation-delay:.5s"></i><i style="height:85%;animation-delay:.6s"></i><i style="height:78%;animation-delay:.7s"></i></div>
+      </div>
+     </div>
+    </div>
+    <div class="base"></div>
+   </div>
+   <div class="phone"><div class="hd"><div class="bar" style="width:50%;background:rgba(255,255,255,.6);margin-bottom:7px"></div><div class="bar" style="width:75%;height:9px;background:#fff"></div></div><div class="gr"><div></div><div></div><div></div><div></div></div></div>
+   <div class="float"><svg class="i"><use href="#i-check"/></svg>Tudo em um só lugar</div>
+  </div>
+ </div>
+</header>
+
+<section id="dores">
+ <div class="wrap">
+  <div class="center rv">
+   <div class="kicker">Sua rotina parece com isso?</div>
+   <h2>Processos manuais custam <span class="b">tempo e tranquilidade.</span></h2>
+  </div>
+  <div class="pains">
+   <div class="glass pain rv"><svg class="i"><use href="#i-file"/></svg><div>Planilhas espalhadas<small>Várias versões e ninguém sabe qual é a certa.</small></div></div>
+   <div class="glass pain rv"><svg class="i"><use href="#i-clip"/></svg><div>Pedidos no caderno<small>Informações que se perdem ou ficam difíceis de achar.</small></div></div>
+   <div class="glass pain rv"><svg class="i"><use href="#i-msg"/></svg><div>Tudo pelo WhatsApp<small>Clientes, pedidos e combinados misturados nas conversas.</small></div></div>
+   <div class="glass pain rv"><svg class="i"><use href="#i-clock"/></svg><div>Tarefas repetitivas<small>Horas copiando, conferindo e refazendo contas.</small></div></div>
+  </div>
+  <div class="glass answer rv"><div class="ibox"><svg class="i"><use href="#i-zap"/></svg></div><div><b>A boa notícia:</b> dá para resolver com uma ferramenta pensada para a sua rotina, sem precisar mudar o jeito que o seu negócio funciona.</div></div>
+ </div>
+</section>
+
+<section id="servicos">
+ <div class="wrap">
+  <div class="rv">
+   <div class="kicker">O que fazemos</div>
+   <h2>Soluções digitais para <span class="b">diferentes necessidades.</span></h2>
+   <p class="lead">Do controle de vendas a uma plataforma completa: transformamos ideias e processos manuais em ferramentas que funcionam.</p>
+  </div>
+  <div class="services">
+   <div class="glass svc rv"><div class="ibox"><svg class="i"><use href="#i-grid"/></svg></div><h3>Sistemas de gestão</h3><p>Centralize as informações do seu negócio e acompanhe tudo com clareza.</p><div class="tags"><span>Clientes</span><span>Vendas</span><span>Pedidos</span><span>Estoque</span><span>Financeiro</span><span>Agenda</span></div></div>
+   <div class="glass svc rv"><div class="ibox"><svg class="i"><use href="#i-globe"/></svg></div><h3>Sites e aplicações web</h3><p>Presença profissional na internet e ferramentas digitais acessíveis de qualquer lugar.</p><div class="tags"><span>Sites institucionais</span><span>Plataformas</span><span>Portais</span><span>Áreas de login</span></div></div>
+   <div class="glass svc rv"><div class="ibox"><svg class="i"><use href="#i-zap"/></svg></div><h3>Automação de processos</h3><p>Menos tarefas manuais. Cálculos, registros e relatórios feitos automaticamente.</p><div class="tags"><span>Orçamentos</span><span>Relatórios</span><span>Controles</span></div></div>
+   <div class="glass svc hl rv"><div class="ibox"><svg class="i"><use href="#i-sliders"/></svg></div><h3>Desenvolvimento sob medida</h3><p>Não adaptamos seu negócio a um sistema pronto. Desenvolvemos uma solução para a sua realidade: seus processos, sua equipe e seus objetivos.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="projetos">
+ <div class="wrap">
+  <div class="rv">
+   <div class="kicker">Projetos desenvolvidos</div>
+   <h2>Soluções reais, para <span class="b">segmentos diferentes.</span></h2>
+   <p class="lead">Cada projeto nasceu de uma necessidade concreta. Veja alguns dos que já desenvolvemos:</p>
+  </div>
+  <div class="projects">
+   <div class="glass proj big rv"><div class="ibox"><svg class="i"><use href="#i-camera"/></svg></div><div><div class="tagline">ONDE TUDO COMEÇOU</div><h3>Studioflow: gestão para fotógrafos e videomakers</h3><p>Plataforma para organizar clientes, contratos, agenda, entregas e financeiro de quem trabalha com foto e vídeo.</p></div></div>
+   <div class="glass proj rv"><div class="ibox"><svg class="i"><use href="#i-gem"/></svg></div><div><h3>Controle de vendas de semijoias</h3><p>Sistema para registrar vendas, acompanhar clientes e organizar o estoque.</p></div></div>
+   <div class="glass proj rv"><div class="ibox"><svg class="i"><use href="#i-gift"/></svg></div><div><h3>Gestão para empresa de personalizados</h3><p>Orçamentos, pedidos e vendas reunidos em um só lugar.</p></div></div>
+   <div class="glass proj rv"><div class="ibox"><svg class="i"><use href="#i-brief"/></svg></div><div><h3>Painel para empreendedores de uma igreja</h3><p>Plataforma para cadastrar e divulgar os negócios de membros.</p></div></div>
+   <div class="glass proj rv"><div class="ibox"><svg class="i"><use href="#i-book"/></svg></div><div><h3>Site de devocionais</h3><p>Conteúdo diário organizado e acessível pelo celular.</p></div></div>
+   <div class="glass proj rv"><div class="ibox"><svg class="i"><use href="#i-code"/></svg></div><div><h3>Sistemas personalizados</h3><p>Aplicações web criadas a partir da necessidade de cada cliente.</p></div></div>
+   <div class="glass proj rv" style="border-style:dashed;border-color:rgba(8,123,219,.55)"><div class="ibox"><svg class="i"><use href="#i-sliders"/></svg></div><div><h3>O próximo pode ser o seu</h3><p><a href="#orcamento" style="color:var(--blue2);font-weight:700">Conte sua ideia →</a></p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="como-funciona">
+ <div class="wrap">
+  <div class="center rv">
+   <div class="kicker">Como funciona</div>
+   <h2>Da sua ideia à <span class="b">solução digital.</span></h2>
+   <p class="lead">Um processo organizado e transparente, do primeiro contato até depois da entrega.</p>
+  </div>
+  <div class="steps">
+   <div class="step rv"><div class="n"><svg class="i"><use href="#i-msg"/></svg></div><small>01</small><h3>Conversa</h3><p>Entendemos o problema, a rotina e os objetivos do seu negócio.</p></div>
+   <div class="step rv"><div class="n"><svg class="i"><use href="#i-code"/></svg></div><small>02</small><h3>Desenvolvimento</h3><p>Planejamento, programação, construção e testes.</p></div>
+   <div class="step rv"><div class="n"><svg class="i"><use href="#i-check"/></svg></div><small>03</small><h3>Entrega</h3><p>Sistema funcionando e orientações para você usar no dia a dia.</p></div>
+   <div class="step sup rv"><div class="n"><svg class="i"><use href="#i-headset"/></svg></div><small>04</small><h3>Suporte</h3><p>4 meses de suporte inicial para dúvidas, acompanhamento e correções.</p></div>
+   <div class="step rv"><div class="n"><svg class="i"><use href="#i-layers"/></svg></div><small>05</small><h3>Evolução</h3><p>Novas funcionalidades e melhorias podem ser contratadas quando precisar.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="diferenciais">
+ <div class="wrap">
+  <div class="rv">
+   <div class="kicker">Por que a Reino Tech</div>
+   <h2>Tecnologia feita <span class="b">com propósito.</span></h2>
+  </div>
+  <div class="diffs">
+   <div class="glass diff rv"><div class="ibox"><svg class="i"><use href="#i-sliders"/></svg></div><h3>Feito para você</h3><p>Nada de sistema genérico: cada tela é pensada para o seu processo.</p></div>
+   <div class="glass diff rv"><div class="ibox"><svg class="i"><use href="#i-user"/></svg></div><h3>Contato direto</h3><p>Você fala diretamente com quem desenvolve o seu projeto.</p></div>
+   <div class="glass diff rv"><div class="ibox"><svg class="i"><use href="#i-phone"/></svg></div><h3>Computador e celular</h3><p>Acesse de onde estiver, pelo navegador, sem instalar nada.</p></div>
+   <div class="glass diff rv"><div class="ibox"><svg class="i"><use href="#i-msg"/></svg></div><h3>Linguagem simples</h3><p>Você não precisa entender de tecnologia. A gente explica tudo com clareza.</p></div>
+   <div class="glass diff rv"><div class="ibox"><svg class="i"><use href="#i-layers"/></svg></div><h3>Cresce com você</h3><p>Sua empresa muda e a sua solução pode evoluir junto.</p></div>
+   <div class="glass diff rv"><div class="ibox"><svg class="i"><use href="#i-heart"/></svg></div><h3>Valores de verdade</h3><p>Fé, excelência, compromisso, honestidade e serviço guiam cada projeto.</p></div>
+  </div>
+  <div class="glass highlight rv"><div class="big">4<small>MESES</small></div><p><b>Não terminamos na entrega.</b> Todo projeto inclui quatro meses de suporte inicial para dúvidas, acompanhamento e correção de eventuais erros relacionados ao que foi contratado.</p></div>
+ </div>
+</section>
+
+<section id="orcamento">
+ <div class="wrap">
+  <div class="glass lead-box rv">
+   <div>
+    <div class="kicker">Solicite um orçamento</div>
+    <h2>Conte sua ideia. <span class="b">A gente tira do papel.</span></h2>
+    <p class="lead">Preencha em menos de 1 minuto. Sua mensagem chega direto no nosso WhatsApp, já organizada.</p>
+    <ul>
+     <li><svg class="i"><use href="#i-check"/></svg>Conversa inicial sem compromisso</li>
+     <li><svg class="i"><use href="#i-check"/></svg>Proposta pensada para a sua necessidade</li>
+     <li><svg class="i"><use href="#i-check"/></svg>Atendimento direto com o desenvolvedor</li>
+    </ul>
+   </div>
+   <form id="lead-form" novalidate>
+    <div class="row2">
+     <div><label for="f-nome">SEU NOME</label><input id="f-nome" required placeholder="Como podemos te chamar?"></div>
+     <div><label for="f-negocio">SEU NEGÓCIO</label><input id="f-negocio" placeholder="Ex.: loja de roupas, clínica, igreja…"></div>
+    </div>
+    <div><label for="f-tipo">O QUE VOCÊ PRECISA?</label>
+     <select id="f-tipo">
+      <option>Sistema de gestão</option>
+      <option>Site institucional</option>
+      <option>Aplicação web / plataforma</option>
+      <option>Automação de processos</option>
+      <option>Ainda não sei, quero conversar</option>
+     </select></div>
+    <div><label for="f-ideia">CONTE UM POUCO SOBRE A SUA IDEIA</label><textarea id="f-ideia" placeholder="Ex.: hoje controlo os pedidos em planilhas e queria algo mais organizado…"></textarea></div>
+    <button class="btn btn-wa" type="submit"><svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor"><use href="#wa-path"/></svg>Enviar pelo WhatsApp</button>
+    <p class="form-note" id="form-note">Ou chame diretamente: <a href="https://wa.me/5524992938680" style="color:var(--white);font-weight:700">(24) 99293-8680</a></p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section id="duvidas">
+ <div class="wrap">
+  <div class="center rv">
+   <div class="kicker">Dúvidas frequentes</div>
+   <h2>Perguntas que <span class="b">sempre recebemos.</span></h2>
+  </div>
+  <div class="faq">
+   <details class="glass rv"><summary>Quanto custa um sistema ou site?</summary><p>O valor depende do tamanho e das funcionalidades do projeto. Por isso, começamos com uma conversa para entender o que você precisa e então enviamos uma proposta clara, sem compromisso.</p></details>
+   <details class="glass rv"><summary>Quanto tempo leva para ficar pronto?</summary><p>O prazo varia conforme a complexidade. Ele é combinado com você antes do início do desenvolvimento, já na proposta.</p></details>
+   <details class="glass rv"><summary>Preciso entender de tecnologia?</summary><p>Não. Você nos conta como o seu negócio funciona e nós cuidamos da parte técnica. Na entrega, você recebe orientações para usar a ferramenta no dia a dia.</p></details>
+   <details class="glass rv"><summary>Funciona no celular?</summary><p>Sim. Desenvolvemos aplicações web que funcionam pelo navegador, tanto no computador quanto no celular.</p></details>
+   <details class="glass rv"><summary>O que acontece depois da entrega?</summary><p>Todo projeto inclui 4 meses de suporte inicial para dúvidas, acompanhamento e correção de eventuais erros relacionados ao que foi contratado. Novas funcionalidades, alterações e melhorias podem ser contratadas separadamente.</p></details>
+   <details class="glass rv"><summary>Vocês atendem apenas empresas cristãs?</summary><p>Não. A Reino Tech é guiada por princípios cristãos, mas atende qualquer pessoa, profissional ou empresa, com o mesmo cuidado e compromisso.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="final">
+ <div class="wrap rv">
+  <img src="assets/logo.png" alt="">
+  <h2>Vamos construir a sua <span class="b">próxima solução?</span></h2>
+  <p class="lead">Fale com a Reino Tech e conte o que o seu negócio precisa.</p>
+  <a class="btn btn-wa" href="https://wa.me/5524992938680?text=Ol%C3%A1%2C%20Lucas!%20Vim%20pelo%20site%20da%20Reino%20Tech%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor"><use href="#wa-path"/></svg>Falar no WhatsApp</a>
+  <p class="contact-line"><b>Lucas Mendes</b> · (24) 99293-8680</p>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <a href="#topo" class="brand"><img src="assets/logo.png" alt="Reino Tech">REINO <b>TECH</b></a>
+  <div>Tecnologia com propósito. © <span id="ano">2026</span> Reino Tech</div>
+ </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5524992938680?text=Ol%C3%A1%2C%20Lucas!%20Vim%20pelo%20site%20da%20Reino%20Tech%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+ <svg viewBox="0 0 32 32"><path id="wa-path" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.74A12.96 12.96 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3zm0 23.8c-2.02 0-4-.54-5.72-1.57l-.41-.24-3.96 1.03 1.06-3.86-.27-.4A10.76 10.76 0 0 1 5.2 16c0-5.97 4.86-10.82 10.84-10.82 5.97 0 10.8 4.85 10.8 10.82 0 5.96-4.84 10.8-10.8 10.8zm5.94-8.1c-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.73.17-.22.32-.84 1.05-1.03 1.27-.19.22-.38.24-.7.08-.33-.16-1.38-.51-2.62-1.62-.97-.86-1.62-1.93-1.81-2.25-.19-.33-.02-.5.14-.66.15-.15.33-.38.49-.57.16-.19.22-.33.33-.54.11-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.27-.63-.54-.55-.73-.56h-.62c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.36c.16.22 2.3 3.5 5.56 4.91.78.34 1.39.54 1.86.69.78.25 1.5.21 2.06.13.63-.09 1.93-.79 2.2-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.62-.38z"/></svg>
+</a>
+
+<script>
+(function(){
+ var y=document.getElementById('ano'); if(y) y.textContent=new Date().getFullYear();
+ // reveal on scroll
+ var els=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el)});
+ } else els.forEach(function(el){el.classList.add('in')});
+ // lead form -> WhatsApp
+ var f=document.getElementById('lead-form');
+ f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var nome=document.getElementById('f-nome');
+  if(!nome.value.trim()){nome.focus();nome.style.borderColor='#FF8A8A';return}
+  var neg=document.getElementById('f-negocio').value.trim();
+  var tipo=document.getElementById('f-tipo').value;
+  var ideia=document.getElementById('f-ideia').value.trim();
+  var msg='Olá, Lucas! Vim pelo site da Reino Tech e quero um orçamento.\n\n'+
+   '*Nome:* '+nome.value.trim()+'\n'+
+   (neg?'*Negócio:* '+neg+'\n':'')+
+   '*Preciso de:* '+tipo+'\n'+
+   (ideia?'*Sobre a ideia:* '+ideia:'');
+  var url='https://wa.me/5524992938680?text='+encodeURIComponent(msg);
+  var w=window.open(url,'_blank');
+  if(!w) location.href=url;
+ });
+})();
+</script>
+</body>
+</html>
