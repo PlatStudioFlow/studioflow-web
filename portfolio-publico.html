@@ -36,6 +36,17 @@
 
   .grid-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
   .grid-fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; cursor: pointer; display: block; background: var(--card-bg); }
+  .grid-fotos img.escondida { display: none; }
+  @media (max-width: 520px) { .grid-fotos { grid-template-columns: repeat(3, 1fr); gap: 6px; } .ver-mais { font-size: 20px; } }
+  .grid-fotos img.surgindo { animation: surgir .35s ease both; }
+  @keyframes surgir { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  .ver-mais {
+    aspect-ratio: 1; border-radius: 6px; border: 1.5px dashed var(--line); background: var(--card-bg);
+    color: var(--ink); font-family: inherit; font-size: 26px; font-weight: 800; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .ver-mais small { font-size: 11.5px; font-weight: 600; color: var(--ink-soft); letter-spacing: .02em; }
+  .ver-mais:hover { border-color: var(--blue); color: var(--blue); }
 
   .grid-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
   .video-card iframe, .video-card video { width: 100%; aspect-ratio: 9/16; border: none; border-radius: 8px; display: block; background: #000; object-fit: cover; }
@@ -139,6 +150,55 @@
   const ICON_WHATS = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.69-1.44 1.32-1.98 1.37-.51.05-.99.24-3.33-.69-2.82-1.11-4.6-3.99-4.74-4.18-.14-.19-1.13-1.5-1.13-2.86s.71-2.03.97-2.31c.25-.28.55-.35.73-.35l.53.01c.17.01.4-.06.62.48.25.6.85 2.06.92 2.21.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.69-.18 1.38z"/></svg>';
   const ICON_INSTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
 
+  // ordem aleatória a cada visita
+  function embaralhar(lista) {
+    const a = lista.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+
+  // quantas fotos cabem numa linha da grade, do jeito que o CSS montou
+  function colunasDaGrade(grade) {
+    return getComputedStyle(grade).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+  }
+
+  function montarFileira(grade) {
+    const fotos = [...grade.querySelectorAll('img')];
+    grade.querySelector('.ver-mais')?.remove();
+    const aberta = grade.dataset.aberta === '1';
+    const cols = colunasDaGrade(grade);
+
+    if (aberta || fotos.length <= cols) {
+      fotos.forEach(f => f.classList.remove('escondida'));
+      if (aberta && fotos.length > cols) {
+        const menos = document.createElement('button');
+        menos.type = 'button'; menos.className = 'ver-mais';
+        menos.innerHTML = '−<small>mostrar menos</small>';
+        menos.addEventListener('click', () => {
+          grade.dataset.aberta = '0'; montarFileira(grade);
+          grade.previousElementSibling?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        grade.appendChild(menos);
+      }
+      return;
+    }
+
+    // fechada: mostra (colunas - 1) fotos e o botão ocupa a última posição da linha
+    const visiveis = cols - 1;
+    fotos.forEach((f, i) => f.classList.toggle('escondida', i >= visiveis));
+    const resto = fotos.length - visiveis;
+    const mais = document.createElement('button');
+    mais.type = 'button'; mais.className = 'ver-mais';
+    mais.innerHTML = `+${resto}<small>ver todas</small>`;
+    mais.setAttribute('aria-label', `Ver mais ${resto} fotos`);
+    mais.addEventListener('click', () => {
+      grade.dataset.aberta = '1';
+      fotos.forEach((f, i) => { if (i >= visiveis) f.classList.add('surgindo'); });
+      montarFileira(grade);
+    });
+    grade.appendChild(mais);
+  }
+
   const app = document.getElementById('app');
   const slug = new URLSearchParams(window.location.search).get('u');
 
@@ -196,7 +256,7 @@
         ${catsFoto.map(cat => `
           <div class="categoria-nome">${escapeHtml(cat.nome)}</div>
           <div class="grid-fotos">
-            ${(itensPorCategoria[cat.id] || []).map(it => `<img src="${it.foto_url}" data-lightbox="${it.foto_url}" alt="${escapeHtml(cat.nome)}">`).join('')}
+            ${embaralhar(itensPorCategoria[cat.id] || []).map(it => `<img src="${it.foto_url}" data-lightbox="${it.foto_url}" alt="${escapeHtml(cat.nome)}" loading="lazy">`).join('')}
           </div>
         `).join('')}
 
@@ -243,6 +303,16 @@
       ${whats ? `<a class="whats-float" href="${linkWhats('Olá! Vim pelo seu portfólio e quero fazer um orçamento.')}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${ICON_WHATS}</a>` : ''}
       <footer>Feito com <a href="index.html" target="_blank" rel="noopener">StudioFlow</a></footer>
     `;
+
+    // Cada categoria mostra só uma fileira (fotos sorteadas) + botão "+N" que abre o resto aqui mesmo
+    const grades = [...app.querySelectorAll('.grid-fotos')];
+    grades.forEach(g => montarFileira(g));
+    let larguraAnterior = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === larguraAnterior) return;
+      larguraAnterior = window.innerWidth;
+      grades.forEach(g => montarFileira(g));
+    });
 
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
