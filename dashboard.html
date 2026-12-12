@@ -144,36 +144,6 @@
 
   document.getElementById('today').textContent = formatarDataLonga(new Date());
 
-  function renderAssinaturaBadge(tenantData) {
-    const el = document.getElementById('subscription-badge');
-    const hojeISOLocal = new Date().toISOString().slice(0, 10);
-    const emSeteDias = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-
-    if (tenantData.status === 'trial' && tenantData.trial_ends_at) {
-      const diasRestantes = Math.ceil(
-        (new Date(tenantData.trial_ends_at) - new Date(hojeISOLocal)) / (1000 * 60 * 60 * 24)
-      );
-      el.style.display = 'inline-flex';
-      el.textContent = diasRestantes > 0
-        ? `Teste grátis: ${diasRestantes} dia(s) restante(s)`
-        : 'Teste grátis termina hoje';
-      if (diasRestantes <= 3) el.classList.add('subscription-badge--atencao');
-      return;
-    }
-
-    if (!tenantData.assinatura_vence_em || tenantData.status !== 'ativo') return;
-
-    const dataFormatada = formatarDataCurta(tenantData.assinatura_vence_em);
-
-    el.style.display = 'inline-flex';
-    el.textContent = `Assinatura renova em ${dataFormatada}`;
-
-    if (tenantData.assinatura_vence_em <= hojeISOLocal) {
-      el.classList.add('subscription-badge--vencida');
-    } else if (tenantData.assinatura_vence_em <= emSeteDias) {
-      el.classList.add('subscription-badge--atencao');
-    }
-  }
 
   // --- Sessão + tenant ---
   const { data: { session } } = await supabase.auth.getSession();
@@ -185,7 +155,6 @@
     tenant = profile.tenants;
     if (!isTenantActiveNow(tenant)) { window.location.href = 'login.html'; }
     else if (!tenant.onboarding_completo) { window.location.href = 'onboarding.html'; }
-    else { renderAssinaturaBadge(tenant); }
   } catch (err) {
     console.error(err);
     window.location.href = 'login.html';

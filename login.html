@@ -55,16 +55,6 @@
       <div class="status-msg" id="status-recuperar"></div>
     </form>
 
-    <div class="switch">Ainda não tem conta? <a href="cadastro.html">Criar conta</a></div>
-
-    <div class="contact-block">
-      <div class="contact-label">Dúvidas ou suporte</div>
-      <div class="contact-links">
-        <a href="https://wa.me/5524992938680" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://instagram.com/app.studioflow" target="_blank" rel="noopener">Instagram</a>
-        <a href="politica-privacidade.html" target="_blank" rel="noopener">Privacidade</a>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -135,18 +125,6 @@
     try {
       const profile = await ensureProfileAndTenant(data.user);
       const tenant = profile.tenants;
-
-      // Admin da plataforma não depende do status do próprio tenant —
-      // vai direto pro painel de administração.
-      if (profile.role === 'admin_studioflow') {
-        window.location.href = 'admin.html';
-        return;
-      }
-
-      if (tenant.status === 'pendente') {
-        window.location.href = 'pagamento.html';
-        return;
-      }
 
       const podeEntrar = handleTenantStatus(tenant, statusEl);
       if (!podeEntrar) {
