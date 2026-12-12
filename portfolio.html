@@ -72,8 +72,31 @@
   .item-video { display: flex; align-items: center; gap: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
   .item-video iframe { width: 110px; height: 155px; border: none; border-radius: 4px; flex-shrink: 0; }
   .item-video .video-info { flex: 1; font-size: 12.5px; color: var(--ink-soft); word-break: break-all; }
-  .video-add-form { display: flex; gap: 8px; margin-top: 10px; }
-  .video-add-form input { flex: 1; }
+  .video-add-form { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  .video-add-form input { flex: 1; min-width: 220px; }
+  .item-video video { width: 110px; height: 155px; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: #000; }
+  .item-video .video-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .item-video .video-meta input { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; background: var(--card-bg); color: var(--ink); font-family: var(--font-body); }
+  .btn-upload-video { display: inline-flex; align-items: center; cursor: pointer; }
+  .btn-upload-video input { display: none; }
+  .upload-status { font-size: 12.5px; color: var(--ink-soft); }
+
+  /* ---------- Contato / Planos / Perguntas frequentes ---------- */
+  .settings-card .hint-card { font-size: 12.5px; color: var(--ink-soft); margin: -8px 0 16px; }
+  .lista-editavel { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+  .bloco-edit { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--bg); }
+  .bloco-edit-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+  .bloco-edit-head b { font-size: 13px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; }
+  .bloco-edit-acoes { display: flex; gap: 4px; }
+  .bloco-edit-acoes button { background: none; border: 1px solid var(--line); border-radius: 5px; width: 28px; height: 26px; cursor: pointer; color: var(--ink-soft); font-size: 13px; padding: 0; }
+  .bloco-edit-acoes button:hover { border-color: var(--blue); color: var(--blue-dark); }
+  .bloco-edit-acoes button.del:hover { border-color: #f87171; color: #f87171; }
+  .bloco-edit .field { margin-bottom: 10px; }
+  .settings-card textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; font-family: var(--font-body); font-size: 14px; line-height: 1.5; background: var(--bg); color: var(--ink); resize: vertical; }
+  .settings-card textarea:focus { outline: none; border-color: var(--blue); }
+  .bloco-edit textarea { min-height: 96px; background: var(--card-bg); }
+  .btn-add-bloco { background: none; border: 1.5px dashed var(--line); border-radius: 8px; padding: 10px; width: 100%; cursor: pointer; color: var(--ink-soft); font-weight: 600; font-family: var(--font-body); margin-bottom: 16px; }
+  .btn-add-bloco:hover { border-color: var(--blue); color: var(--blue-dark); }
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B0E1F">
@@ -176,8 +199,58 @@
       <h2 style="font-size:18px;margin:0;">Trabalhos em vídeo</h2>
       <button class="btn-primary" id="btn-nova-cat-video" type="button">+ Nova categoria</button>
     </div>
-    <p style="font-size:12.5px;color:var(--ink-soft);margin:-8px 0 12px;">Cole o link de um vídeo já publicado no Instagram, YouTube ou TikTok.</p>
+    <p style="font-size:12.5px;color:var(--ink-soft);margin:-8px 0 12px;">Envie o arquivo do vídeo (MP4) ou cole o link de um vídeo já publicado no Instagram, YouTube ou TikTok.</p>
     <div id="area-categorias-video"></div>
+
+    <!-- ---------- Contato ---------- -->
+    <div class="settings-card" style="margin-top:28px;">
+      <h2>Contato</h2>
+      <p class="hint-card">Aparece como botão de WhatsApp na sua página e nos botões dos planos.</p>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-whatsapp">WhatsApp (com DDD)</label>
+          <input type="text" id="f-whatsapp" inputmode="tel" placeholder="(24) 99999-9999">
+        </div>
+        <div class="field">
+          <label for="f-instagram">Instagram</label>
+          <input type="text" id="f-instagram" placeholder="@seuperfil">
+        </div>
+      </div>
+      <div class="status-msg" id="status-contato"></div>
+      <button type="button" class="btn-primary" id="btn-salvar-contato">Salvar contato</button>
+    </div>
+
+    <!-- ---------- Planos ---------- -->
+    <div class="settings-card">
+      <h2>Planos</h2>
+      <p class="hint-card">Pacotes que você oferece (ex: conteúdo para redes sociais). Deixe sem planos para esconder esta parte da página.</p>
+      <div class="field">
+        <label for="f-planos-titulo">Título da seção</label>
+        <input type="text" id="f-planos-titulo" placeholder="Ex: Conteúdo semanal para o seu negócio">
+      </div>
+      <div class="lista-editavel" id="lista-planos"></div>
+      <button type="button" class="btn-add-bloco" id="btn-add-plano">+ Adicionar plano</button>
+      <div class="field">
+        <label for="f-planos-inclusos">Incluso em todos os planos (um item por linha)</label>
+        <textarea id="f-planos-inclusos" placeholder="Edição profissional dos vídeos&#10;Publicação no seu perfil"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-planos-condicoes">Condições (aparece embaixo dos planos)</label>
+        <input type="text" id="f-planos-condicoes" placeholder="Ex: Pagamento Pix, cartão ou dinheiro · 1º mês de teste">
+      </div>
+      <div class="status-msg" id="status-planos"></div>
+      <button type="button" class="btn-primary" id="btn-salvar-planos">Salvar planos</button>
+    </div>
+
+    <!-- ---------- Perguntas frequentes ---------- -->
+    <div class="settings-card">
+      <h2>Perguntas frequentes</h2>
+      <p class="hint-card">Aparecem no fim da sua página. A pessoa clica na pergunta e a resposta abre.</p>
+      <div class="lista-editavel" id="lista-faq"></div>
+      <button type="button" class="btn-add-bloco" id="btn-add-faq">+ Adicionar pergunta</button>
+      <div class="status-msg" id="status-faq"></div>
+      <button type="button" class="btn-primary" id="btn-salvar-faq">Salvar perguntas</button>
+    </div>
   </main>
 </div>
 
@@ -280,6 +353,7 @@
     portfolio = p;
     preencherFormPerfil();
     atualizarLinkBar();
+    preencherExtras();
 
     const { data: cats } = await supabase.from('portfolio_categorias').select('*').order('created_at');
     categorias = cats || [];
@@ -495,7 +569,7 @@
           ${itens.map(it => `
             <div class="item-foto">
               <img src="${it.foto_url}" alt="">
-              <button class="item-remover" data-remover-item="${it.id}" data-foto-url="${escapeHtml(it.foto_url || '')}" type="button">×</button>
+              <button class="item-remover" data-remover-item="${it.id}" data-arquivo-url="${escapeHtml(it.foto_url || '')}" type="button">×</button>
             </div>
           `).join('')}
           <label class="item-add-foto" data-add-foto-cat="${cat.id}">
@@ -516,18 +590,29 @@
         </div>
         <div class="itens-video-lista">
           ${itens.map(it => {
-            const embed = detectarEmbed(it.video_url || '');
+            const arquivo = ehArquivoDeVideo(it.video_url);
+            const embed = arquivo ? null : detectarEmbed(it.video_url || '');
             return `
               <div class="item-video">
-                ${embed ? `<iframe src="${embed}" allowfullscreen></iframe>` : ''}
-                <div class="video-info">${escapeHtml(it.video_url || '')}</div>
-                <button class="item-remover" style="position:static" data-remover-item="${it.id}" type="button">×</button>
+                ${arquivo ? `<video src="${escapeHtml(it.video_url)}" preload="metadata" muted playsinline controls></video>`
+                  : embed ? `<iframe src="${embed}" allowfullscreen></iframe>` : ''}
+                <div class="video-meta">
+                  <input type="text" placeholder="Legenda (opcional)" value="${escapeHtml(it.legenda || '')}" data-legenda-item="${it.id}">
+                  <div class="video-info">${arquivo ? 'Arquivo de vídeo enviado' : escapeHtml(it.video_url || '')}</div>
+                </div>
+                <button class="item-remover" style="position:static" data-remover-item="${it.id}" ${arquivo ? `data-arquivo-url="${escapeHtml(it.video_url)}"` : ''} type="button">×</button>
               </div>`;
           }).join('')}
         </div>
         <div class="video-add-form">
-          <input type="text" placeholder="Cole o link do vídeo (Instagram, YouTube ou TikTok)" data-video-input-cat="${cat.id}">
-          <button class="btn-secondary" type="button" data-add-video-cat="${cat.id}">Adicionar</button>
+          <label class="btn-secondary btn-upload-video">Enviar arquivo de vídeo
+            <input type="file" accept="video/mp4,video/quicktime,video/webm" multiple data-upload-video-cat="${cat.id}">
+          </label>
+          <span class="upload-status" data-upload-status-cat="${cat.id}"></span>
+        </div>
+        <div class="video-add-form">
+          <input type="text" placeholder="…ou cole o link do vídeo (Instagram, YouTube ou TikTok)" data-video-input-cat="${cat.id}">
+          <button class="btn-secondary" type="button" data-add-video-cat="${cat.id}">Adicionar link</button>
         </div>
       </div>`;
   }
@@ -540,7 +625,7 @@
     document.querySelectorAll('[data-remover-item]').forEach(btn => {
       btn.addEventListener('click', async () => {
         if (!confirm('Remover este item?')) return;
-        const fotoUrl = btn.dataset.fotoUrl;
+        const fotoUrl = btn.dataset.arquivoUrl;
         await supabase.from('portfolio_itens').delete().eq('id', btn.dataset.removerItem);
         if (fotoUrl) {
           const marker = '/object/public/portfolio/';
@@ -587,7 +672,192 @@
         await carregarTudo();
       });
     });
+
+    // envio de arquivos de vídeo (MP4/MOV/WebM) para a pasta "portfolio" do Storage
+    document.querySelectorAll('[data-upload-video-cat]').forEach(input => {
+      input.addEventListener('change', async () => {
+        const catId = input.dataset.uploadVideoCat;
+        const status = document.querySelector(`[data-upload-status-cat="${catId}"]`);
+        const files = Array.from(input.files || []);
+        if (!files.length) return;
+        const grandes = files.filter(f => f.size > LIMITE_VIDEO_MB * 1024 * 1024);
+        if (grandes.length) {
+          alert(`Estes vídeos passam de ${LIMITE_VIDEO_MB} MB e não serão enviados:\n${grandes.map(f => '• ' + f.name).join('\n')}\n\nExporte em 720p ou 1080p para ficarem mais leves.`);
+        }
+        const enviar = files.filter(f => f.size <= LIMITE_VIDEO_MB * 1024 * 1024);
+        let ok = 0;
+        for (let i = 0; i < enviar.length; i++) {
+          const file = enviar[i];
+          status.textContent = `Enviando ${i + 1} de ${enviar.length}: ${file.name}… (não feche a página)`;
+          const ext = extensaoArquivo(file);
+          const path = `${tenant.id}/videos/${crypto.randomUUID()}.${ext === 'jpg' ? 'mp4' : ext}`;
+          const { error: upErr } = await supabase.storage.from('portfolio').upload(path, file, { contentType: file.type || 'video/mp4' });
+          if (upErr) { console.error(upErr); alert(`Não foi possível enviar "${file.name}". Confira se o vídeo é MP4 e se não é grande demais.`); continue; }
+          const video_url = supabase.storage.from('portfolio').getPublicUrl(path).data.publicUrl;
+          // legenda inicial = nome do arquivo sem extensão, trocando hífens por espaço
+          const legenda = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+          const { error } = await supabase.from('portfolio_itens').insert({
+            categoria_id: catId, tenant_id: tenant.id, tipo: 'video', video_url, legenda,
+          });
+          if (error) { console.error(error); await supabase.storage.from('portfolio').remove([path]); alert(`Não foi possível salvar "${file.name}".`); continue; }
+          ok++;
+        }
+        status.textContent = ok ? `${ok} vídeo(s) enviado(s).` : '';
+        await carregarTudo();
+      });
+    });
+
+    // legenda: salva ao sair do campo
+    document.querySelectorAll('[data-legenda-item]').forEach(inp => {
+      const original = inp.value;
+      inp.addEventListener('change', async () => {
+        const legenda = inp.value.trim() || null;
+        const { error } = await supabase.from('portfolio_itens').update({ legenda }).eq('id', inp.dataset.legendaItem);
+        if (error) { console.error(error); alert('Não foi possível salvar a legenda.'); inp.value = original; return; }
+        inp.style.borderColor = 'var(--ok, #3F8B5D)';
+        setTimeout(() => inp.style.borderColor = '', 1200);
+      });
+    });
   }
+
+  // ---------- Contato / Planos / Perguntas frequentes ----------
+  const LIMITE_VIDEO_MB = 50;
+  let planos = [];
+  let faq = [];
+
+  function ehArquivoDeVideo(url) {
+    return !!url && (url.includes('/storage/v1/object/public/') || /\.(mp4|mov|webm)(\?|$)/i.test(url));
+  }
+
+  function preencherExtras() {
+    const p = portfolio || {};
+    document.getElementById('f-whatsapp').value = p.whatsapp || '';
+    document.getElementById('f-instagram').value = p.instagram ? '@' + p.instagram : '';
+    document.getElementById('f-planos-titulo').value = p.planos_titulo || '';
+    document.getElementById('f-planos-inclusos').value = p.planos_inclusos || '';
+    document.getElementById('f-planos-condicoes').value = p.planos_condicoes || '';
+    planos = Array.isArray(p.planos) ? JSON.parse(JSON.stringify(p.planos)) : [];
+    faq = Array.isArray(p.faq) ? JSON.parse(JSON.stringify(p.faq)) : [];
+    renderPlanos();
+    renderFaq();
+  }
+
+  async function salvarCampos(campos, statusId) {
+    const statusEl = document.getElementById(statusId);
+    if (!portfolio?.id) {
+      statusEl.className = 'status-msg status-erro';
+      statusEl.textContent = 'Salve o perfil (lá em cima) antes.';
+      return false;
+    }
+    statusEl.className = 'status-msg';
+    statusEl.textContent = 'Salvando...';
+    const { error } = await supabase.from('portfolios').update({ ...campos, updated_at: new Date().toISOString() }).eq('id', portfolio.id);
+    if (error) {
+      console.error(error);
+      statusEl.className = 'status-msg status-erro';
+      statusEl.textContent = /column|schema cache/i.test(error.message || '')
+        ? 'Falta rodar o arquivo supabase/portfolio-planos-faq.sql no Supabase.'
+        : 'Não foi possível salvar. Tente novamente.';
+      return false;
+    }
+    Object.assign(portfolio, campos);
+    statusEl.className = 'status-msg status-ok';
+    statusEl.textContent = 'Salvo.';
+    return true;
+  }
+
+  // contato
+  document.getElementById('btn-salvar-contato').addEventListener('click', () => {
+    let whatsapp = document.getElementById('f-whatsapp').value.replace(/\D/g, '');
+    if (whatsapp && whatsapp.length <= 11) whatsapp = '55' + whatsapp; // acrescenta o código do Brasil
+    const instagram = document.getElementById('f-instagram').value.trim()
+      .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/\/.*$/, '');
+    salvarCampos({ whatsapp: whatsapp || null, instagram: instagram || null }, 'status-contato');
+  });
+
+  // utilidades das listas editáveis
+  function mover(lista, i, d) {
+    const j = i + d;
+    if (j < 0 || j >= lista.length) return;
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+  }
+  function acoesBloco(tipo, i, total) {
+    return `<div class="bloco-edit-acoes">
+      <button type="button" title="Subir" data-${tipo}-mover="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''}>↑</button>
+      <button type="button" title="Descer" data-${tipo}-mover="${i}" data-d="1" ${i === total - 1 ? 'disabled' : ''}>↓</button>
+      <button type="button" title="Remover" class="del" data-${tipo}-remover="${i}">×</button>
+    </div>`;
+  }
+
+  // planos
+  function renderPlanos() {
+    const el = document.getElementById('lista-planos');
+    el.innerHTML = planos.length ? planos.map((pl, i) => `
+      <div class="bloco-edit">
+        <div class="bloco-edit-head"><b>Plano ${i + 1}</b>${acoesBloco('plano', i, planos.length)}</div>
+        <div class="field-row">
+          <div class="field"><label>Nome</label><input type="text" data-plano="${i}" data-campo="nome" value="${escapeHtml(pl.nome || '')}" placeholder="Ex: Em Cena"></div>
+          <div class="field"><label>Frase curta</label><input type="text" data-plano="${i}" data-campo="frase" value="${escapeHtml(pl.frase || '')}" placeholder="Ex: Constância na medida"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Preço</label><input type="text" data-plano="${i}" data-campo="preco" value="${escapeHtml(pl.preco || '')}" placeholder="Ex: R$ 900,00"></div>
+          <div class="field"><label>Período</label><input type="text" data-plano="${i}" data-campo="periodo" value="${escapeHtml(pl.periodo || '')}" placeholder="Ex: /mês"></div>
+          <div class="field"><label>Selo (opcional)</label><input type="text" data-plano="${i}" data-campo="selo" value="${escapeHtml(pl.selo || '')}" placeholder="Ex: Mais completo"></div>
+        </div>
+        <div class="field"><label>O que inclui (um item por linha)</label><textarea data-plano="${i}" data-campo="itens">${escapeHtml((pl.itens || []).join('\n'))}</textarea></div>
+      </div>`).join('') : `<div class="empty-state">Nenhum plano ainda.</div>`;
+  }
+  document.getElementById('lista-planos').addEventListener('input', (e) => {
+    const t = e.target.closest('[data-plano]');
+    if (!t) return;
+    const pl = planos[+t.dataset.plano];
+    pl[t.dataset.campo] = t.dataset.campo === 'itens' ? t.value.split('\n') : t.value;
+  });
+  document.getElementById('lista-planos').addEventListener('click', (e) => {
+    const m = e.target.closest('[data-plano-mover]'), r = e.target.closest('[data-plano-remover]');
+    if (m) { mover(planos, +m.dataset.planoMover, +m.dataset.d); renderPlanos(); }
+    if (r && confirm('Remover este plano?')) { planos.splice(+r.dataset.planoRemover, 1); renderPlanos(); }
+  });
+  document.getElementById('btn-add-plano').addEventListener('click', () => {
+    planos.push({ nome: '', frase: '', preco: '', periodo: '/mês', selo: '', itens: [] });
+    renderPlanos();
+  });
+  document.getElementById('btn-salvar-planos').addEventListener('click', () => {
+    const limpos = planos
+      .map(pl => ({ ...pl, nome: (pl.nome || '').trim(), itens: (pl.itens || []).map(x => x.trim()).filter(Boolean) }))
+      .filter(pl => pl.nome);
+    salvarCampos({
+      planos_titulo: document.getElementById('f-planos-titulo').value.trim() || null,
+      planos: limpos,
+      planos_inclusos: document.getElementById('f-planos-inclusos').value.trim() || null,
+      planos_condicoes: document.getElementById('f-planos-condicoes').value.trim() || null,
+    }, 'status-planos').then(ok => { if (ok) { planos = limpos; renderPlanos(); } });
+  });
+
+  // perguntas frequentes
+  function renderFaq() {
+    const el = document.getElementById('lista-faq');
+    el.innerHTML = faq.length ? faq.map((f, i) => `
+      <div class="bloco-edit">
+        <div class="bloco-edit-head"><b>Pergunta ${i + 1}</b>${acoesBloco('faq', i, faq.length)}</div>
+        <div class="field"><label>Pergunta</label><input type="text" data-faq="${i}" data-campo="pergunta" value="${escapeHtml(f.pergunta || '')}"></div>
+        <div class="field"><label>Resposta</label><textarea data-faq="${i}" data-campo="resposta">${escapeHtml(f.resposta || '')}</textarea></div>
+      </div>`).join('') : `<div class="empty-state">Nenhuma pergunta ainda.</div>`;
+  }
+  document.getElementById('lista-faq').addEventListener('input', (e) => {
+    const t = e.target.closest('[data-faq]');
+    if (t) faq[+t.dataset.faq][t.dataset.campo] = t.value;
+  });
+  document.getElementById('lista-faq').addEventListener('click', (e) => {
+    const m = e.target.closest('[data-faq-mover]'), r = e.target.closest('[data-faq-remover]');
+    if (m) { mover(faq, +m.dataset.faqMover, +m.dataset.d); renderFaq(); }
+    if (r && confirm('Remover esta pergunta?')) { faq.splice(+r.dataset.faqRemover, 1); renderFaq(); }
+  });
+  document.getElementById('btn-add-faq').addEventListener('click', () => { faq.push({ pergunta: '', resposta: '' }); renderFaq(); });
+  document.getElementById('btn-salvar-faq').addEventListener('click', () => {
+    const limpos = faq.map(f => ({ pergunta: (f.pergunta || '').trim(), resposta: (f.resposta || '').trim() })).filter(f => f.pergunta && f.resposta);
+    salvarCampos({ faq: limpos }, 'status-faq').then(ok => { if (ok) { faq = limpos; renderFaq(); } });
+  });
 
   carregarTudo();
 </script>
