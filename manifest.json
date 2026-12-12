@@ -1,7 +1,7 @@
 {
-  "name": "StudioFlow — Gestão para criativos",
-  "short_name": "StudioFlow",
-  "description": "Plataforma de gestão para fotógrafos e profissionais criativos.",
+  "name": "Studio Reino",
+  "short_name": "Studio Reino",
+  "description": "Gestão de fotografia e audiovisual — LucasM. Fotografia.",
   "start_url": "dashboard.html",
   "scope": "./",
   "display": "standalone",
@@ -9,9 +9,29 @@
   "theme_color": "#0B0E1F",
   "orientation": "portrait-primary",
   "icons": [
-    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

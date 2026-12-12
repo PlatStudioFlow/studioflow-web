@@ -74,7 +74,7 @@ export function handleTenantStatus(tenant, statusEl) {
     return true; // trial ainda dentro do prazo
   }
   if (tenant.status === 'bloqueado') {
-    statusEl.textContent = 'Seu acesso está bloqueado. Entre em contato com o suporte do StudioFlow.';
+    statusEl.textContent = 'Seu acesso está bloqueado. Fale com o administrador do Studio Reino.';
     statusEl.className = 'status-msg status-bloqueado';
     return false;
   }

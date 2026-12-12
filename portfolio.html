@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfólio — StudioFlow</title>
+<title>Portfólio — Studio Reino</title>
 <link rel="icon" href="assets/logo-small.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -107,7 +107,7 @@
 
 <div class="app-layout">
   <aside class="sidebar">
-    <div class="mark"><img src="assets/logo.png" alt="StudioFlow" class="icon"><div class="wordmark">Studio<span>Flow</span></div></div>
+    <div class="mark"><img src="assets/logo.png" alt="Studio Reino" class="icon"><div class="wordmark">Studio<span>Reino</span></div></div>
     <div class="tagline">Gestão para criativos</div>
     <nav>
       <a href="dashboard.html" class="nav-item">Dashboard</a>
@@ -311,9 +311,12 @@
     return 'jpg';
   }
 
+  // links que têm pasta própria no site (endereço curto, ex: /lucasmendesfotografia/)
+  const PASTAS_CURTAS = ['lucasmendesfotografia'];
   function linkPublico(slug) {
-    const base = window.location.href.replace(/portfolio\.html.*$/, 'portfolio-publico.html');
-    return `${base}?u=${encodeURIComponent(slug)}`;
+    const raiz = window.location.href.replace(/portfolio\.html.*$/, '');
+    if (PASTAS_CURTAS.includes(slug)) return `${raiz}${slug}/`;
+    return `${raiz}portfolio-publico.html?u=${encodeURIComponent(slug)}`;
   }
 
   // Detecta a plataforma do link de vídeo colado e devolve a URL de embed.

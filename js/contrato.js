@@ -538,7 +538,7 @@ export async function gerarPdfContrato(jsPDF, dados, opts = {}) {
       linhaInfo('Nome', au.contratado.nome);
       linhaInfo('Documento', au.contratado.doc);
       linhaInfo('Assinado em', au.contratado.em ? fmtDataHora(au.contratado.em) : 'não assinado');
-      linhaInfo('Método', 'Assinatura manuscrita digital aplicada na plataforma StudioFlow');
+      linhaInfo('Método', 'Assinatura manuscrita digital aplicada na plataforma Studio Reino');
     }
     if (au.cliente) {
       secao('Contratante');
