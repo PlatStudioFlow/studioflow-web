@@ -51,27 +51,30 @@
     return getComputedStyle(grade).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
   }
 
+  // Fechada: uma fileira + botão "+N". Aberta: tudo (fotos em mosaico, sem cortar) + "mostrar menos" embaixo.
   function montarFileira(grade) {
     const ehVideo = grade.classList.contains('grid-videos');
-    const fotos = [...grade.querySelectorAll(ehVideo ? ':scope > .video-card' : ':scope > img')];
+    const itens = [...grade.querySelectorAll(ehVideo ? ':scope > .video-card' : ':scope > img')];
     const nomeItem = ehVideo ? 'vídeos' : 'fotos';
     grade.querySelector('.ver-mais')?.remove();
+    if (grade.nextElementSibling?.classList.contains('ver-menos')) grade.nextElementSibling.remove();
     const aberta = grade.dataset.aberta === '1';
+    grade.classList.toggle('mosaico', aberta && !ehVideo);
+    grade.classList.remove('mosaico-pronto');
     const cols = colunasDaGrade(grade);
 
-    if (aberta || fotos.length <= cols) {
-      fotos.forEach(f => f.classList.remove('escondida'));
-      if (aberta && fotos.length > cols) {
+    if (aberta) {
+      itens.forEach(f => f.classList.remove('escondida'));
+      if (itens.length > cols || grade.classList.contains('mosaico')) {
         const menos = document.createElement('button');
-        menos.type = 'button'; menos.className = 'ver-mais';
-        menos.innerHTML = '−<small>mostrar menos</small>';
-        if (cols <= 2) menos.classList.add('barra');
+        menos.type = 'button'; menos.className = 'ver-menos';
+        menos.textContent = '− mostrar menos';
         menos.addEventListener('click', () => {
           grade.querySelectorAll('video').forEach(v => v.pause());
           grade.dataset.aberta = '0'; montarFileira(grade);
-          grade.previousElementSibling?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          grade.closest('.bloco-cat')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
-        grade.appendChild(menos);
+        if (!grade.closest('.bloco-cat')?.classList.contains('filtrado')) grade.after(menos);
       }
       return;
     }
@@ -79,9 +82,9 @@
     // fechada: mostra (colunas - 1) itens e o botão ocupa a última posição da linha.
     // Com 2 colunas ou menos (celular), mostra a linha cheia e o botão vira uma barra embaixo.
     const visiveis = cols <= 2 ? cols : cols - 1;
-    if (fotos.length <= visiveis) { fotos.forEach(f => f.classList.remove('escondida')); return; }
-    fotos.forEach((f, i) => f.classList.toggle('escondida', i >= visiveis));
-    const resto = fotos.length - visiveis;
+    if (itens.length <= visiveis) { itens.forEach(f => f.classList.remove('escondida')); return; }
+    itens.forEach((f, i) => f.classList.toggle('escondida', i >= visiveis));
+    const resto = itens.length - visiveis;
     const mais = document.createElement('button');
     mais.type = 'button'; mais.className = 'ver-mais';
     mais.innerHTML = `+${resto}<small>${ehVideo ? 'ver todos' : 'ver todas'}</small>`;
@@ -89,10 +92,65 @@
     if (cols <= 2) mais.classList.add('barra');
     mais.addEventListener('click', () => {
       grade.dataset.aberta = '1';
-      fotos.forEach((f, i) => { if (i >= visiveis) f.classList.add('surgindo'); });
+      itens.forEach((f, i) => { if (i >= visiveis) f.classList.add('surgindo'); });
       montarFileira(grade);
     });
     grade.appendChild(mais);
+  }
+
+  // ---------- foto em tela cheia: setas, deslizar, teclado e contador ----------
+  function criarVisualizador() {
+    let lb = document.getElementById('lightbox');
+    if (!lb) { lb = document.createElement('div'); lb.id = 'lightbox'; document.body.appendChild(lb); }
+    lb.className = 'lightbox';
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Foto em tela cheia');
+    lb.innerHTML = `
+      <div class="lb-topo"><span class="lb-contador"></span><span class="lb-titulo"></span>
+        <button type="button" class="lb-fechar" aria-label="Fechar">✕</button></div>
+      <button type="button" class="lb-seta lb-ant" aria-label="Foto anterior">‹</button>
+      <img class="lb-img" alt="">
+      <button type="button" class="lb-seta lb-prox" aria-label="Próxima foto">›</button>`;
+    const img = lb.querySelector('.lb-img');
+    let lista = [], pos = 0, titulo = '';
+
+    function mostrar(i) {
+      pos = (i + lista.length) % lista.length;
+      img.classList.remove('lb-entrou'); void img.offsetWidth;
+      img.src = lista[pos]; img.classList.add('lb-entrou');
+      lb.querySelector('.lb-contador').textContent = `${pos + 1} de ${lista.length}`;
+      lb.querySelector('.lb-titulo').textContent = titulo;
+      lb.classList.toggle('uma-so', lista.length < 2);
+      [lista[pos + 1], lista[pos - 1]].forEach(u => { if (u) { const p = new Image(); p.src = u; } }); // pré-carrega vizinhas
+    }
+    function fechar() { lb.classList.remove('aberto'); document.body.style.overflow = ''; img.src = ''; }
+
+    lb.querySelector('.lb-ant').addEventListener('click', e => { e.stopPropagation(); mostrar(pos - 1); });
+    lb.querySelector('.lb-prox').addEventListener('click', e => { e.stopPropagation(); mostrar(pos + 1); });
+    lb.querySelector('.lb-fechar').addEventListener('click', fechar);
+    lb.addEventListener('click', e => { if (e.target === lb) fechar(); });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('aberto')) return;
+      if (e.key === 'Escape') fechar();
+      if (e.key === 'ArrowLeft') mostrar(pos - 1);
+      if (e.key === 'ArrowRight') mostrar(pos + 1);
+    });
+    let x0 = null, y0 = null;   // deslizar com o dedo
+    lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) mostrar(pos + (dx < 0 ? 1 : -1));
+      else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) fechar();   // puxar para baixo fecha
+      x0 = null;
+    });
+
+    return {
+      abrir(urls, inicio, nome) {
+        lista = urls; titulo = nome || '';
+        lb.classList.add('aberto'); document.body.style.overflow = 'hidden';
+        mostrar(inicio);
+      },
+    };
   }
 
   const app = document.getElementById('app');
@@ -133,6 +191,11 @@
     const planos = (Array.isArray(portfolio.planos) ? portfolio.planos : []).filter(pl => pl && pl.nome);
     const faq = (Array.isArray(portfolio.faq) ? portfolio.faq : []).filter(f => f && f.pergunta && f.resposta);
     const inclusos = String(portfolio.planos_inclusos || '').split('\n').map(x => x.trim()).filter(Boolean);
+    const MSG_ORCAMENTO = 'Olá! Vim pelo seu portfólio e quero fazer um orçamento.';
+    const comItens = (c) => (itensPorCategoria[c.id] || []).length > 0;
+    const abas = [{ id: 'todos', nome: 'Todos' },
+      ...catsFoto.filter(comItens).map(c => ({ id: c.id, nome: c.nome })),
+      ...(catsVideo.some(comItens) ? [{ id: 'videos', nome: 'Vídeos' }] : [])];
 
     app.innerHTML = `
       ${portfolio.foto_capa_url ? `<img class="capa" src="${portfolio.foto_capa_url}" alt="">` : `<div class="capa-vazia"></div>`}
@@ -143,23 +206,28 @@
             : `<div class="perfil-foto-vazia"></div>`}
         </div>
         <h1 class="nome-exibicao">${escapeHtml(portfolio.nome_exibicao || '')}</h1>
-        ${(whats || insta) ? `<div class="contatos">
-          ${whats ? `<a href="${linkWhats('Olá! Vim pelo seu portfólio e quero fazer um orçamento.')}" target="_blank" rel="noopener">${ICON_WHATS} WhatsApp</a>` : ''}
-          ${insta ? `<a href="https://instagram.com/${encodeURIComponent(insta)}" target="_blank" rel="noopener">${ICON_INSTA} @${escapeHtml(insta)}</a>` : ''}
+        ${(whats || insta) ? `<div class="acoes-topo">
+          ${whats ? `<a class="btn-orcamento" href="${linkWhats(MSG_ORCAMENTO)}" target="_blank" rel="noopener">${ICON_WHATS} Pedir orçamento</a>` : ''}
+          ${insta ? `<a class="btn-insta" href="https://instagram.com/${encodeURIComponent(insta)}" target="_blank" rel="noopener">${ICON_INSTA} @${escapeHtml(insta)}</a>` : ''}
         </div>` : ''}
         ${portfolio.bio ? `<div class="bio">${escapeHtml(portfolio.bio)}</div>` : ''}
 
-        ${catsFoto.length ? `<div class="secao-titulo">Fotos</div>` : ''}
+        ${abas.length > 2 ? `<nav class="abas" aria-label="Filtrar trabalhos">
+          ${abas.map((a, i) => `<button type="button" class="aba${i === 0 ? ' ativa' : ''}" data-aba="${a.id}">${escapeHtml(a.nome)}</button>`).join('')}
+        </nav>` : ''}
+
         ${catsFoto.map(cat => `
-          <div class="categoria-nome">${escapeHtml(cat.nome)}</div>
+          <section class="bloco-cat" data-cat="${cat.id}" data-tipo="foto">
+          <div class="categoria-nome">${escapeHtml(cat.nome)} <small>${(itensPorCategoria[cat.id] || []).length} fotos</small></div>
           <div class="grid-fotos">
             ${embaralhar(itensPorCategoria[cat.id] || []).map(it => `<img src="${it.foto_url}" data-lightbox="${it.foto_url}" alt="${escapeHtml(cat.nome)}" loading="lazy">`).join('')}
           </div>
+          </section>
         `).join('')}
 
-        ${catsVideo.length ? `<div class="secao-titulo">Vídeos</div>` : ''}
         ${catsVideo.map(cat => `
-          <div class="categoria-nome">${escapeHtml(cat.nome)}</div>
+          <section class="bloco-cat" data-cat="${cat.id}" data-tipo="video">
+          <div class="categoria-nome">${escapeHtml(cat.nome)} <small>${(itensPorCategoria[cat.id] || []).length} vídeos</small></div>
           <div class="grid-videos">
             ${(itensPorCategoria[cat.id] || []).map(it => {
               const legenda = it.legenda ? `<p class="video-legenda">${escapeHtml(it.legenda)}</p>` : '';
@@ -172,6 +240,7 @@
                 : `<div class="video-card"><a href="${escapeHtml(it.video_url)}" target="_blank" rel="noopener" style="color:var(--blue)">Ver vídeo</a>${legenda}</div>`;
             }).join('')}
           </div>
+          </section>
         `).join('')}
 
         ${planos.length ? `
@@ -196,9 +265,20 @@
           <div class="secao-titulo" style="margin-top:48px;margin-bottom:14px">Perguntas frequentes</div>
           ${faq.map(f => `<details class="faq-item"><summary>${escapeHtml(f.pergunta)}</summary><p>${escapeHtml(f.resposta)}</p></details>`).join('')}
         ` : ''}
+        ${whats ? `<section class="fechamento">
+          <h2>Vamos registrar o seu momento?</h2>
+          <p>Me conta sobre o seu evento ou o seu negócio e eu te mando uma proposta.</p>
+          <div class="acoes-topo centro">
+            <a class="btn-orcamento" href="${linkWhats(MSG_ORCAMENTO)}" target="_blank" rel="noopener">${ICON_WHATS} Pedir orçamento</a>
+            ${insta ? `<a class="btn-insta" href="https://instagram.com/${encodeURIComponent(insta)}" target="_blank" rel="noopener">${ICON_INSTA} Ver o Instagram</a>` : ''}
+          </div>
+        </section>` : ''}
       </div>
-      ${whats ? `<a class="whats-float" href="${linkWhats('Olá! Vim pelo seu portfólio e quero fazer um orçamento.')}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${ICON_WHATS}</a>` : ''}
-      <footer></footer>
+      ${whats ? `<a class="whats-float" href="${linkWhats(MSG_ORCAMENTO)}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${ICON_WHATS}</a>` : ''}
+      <footer>
+        <span>© ${new Date().getFullYear()} ${escapeHtml(portfolio.nome_exibicao || '')}</span>
+        <a href="https://studioreino.com.br/">Um site <b>Studio Reino</b></a>
+      </footer>
     `;
 
     // Cada categoria mostra só uma fileira (fotos sorteadas) + botão "+N" que abre o resto aqui mesmo
@@ -211,13 +291,29 @@
       grades.forEach(g => montarFileira(g));
     });
 
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    app.querySelectorAll('[data-lightbox]').forEach(img => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.dataset.lightbox;
-        lightbox.style.display = 'flex';
-      });
+    // foto em tela cheia: navega pelas fotos da mesma categoria
+    const visualizador = criarVisualizador();
+    app.querySelectorAll('.grid-fotos').forEach(grade => {
+      const fotos = [...grade.querySelectorAll('img[data-lightbox]')];
+      const nome = grade.closest('.bloco-cat')?.querySelector('.categoria-nome')?.firstChild?.textContent.trim();
+      fotos.forEach((img, i) => img.addEventListener('click', () => visualizador.abrir(fotos.map(f => f.dataset.lightbox), i, nome)));
     });
-    lightbox.addEventListener('click', () => { lightbox.style.display = 'none'; lightboxImg.src = ''; });
+
+    // abas: "Todos" mostra cada categoria em uma fileira; uma categoria mostra todas as fotos dela
+    const blocos = [...app.querySelectorAll('.bloco-cat')];
+    app.querySelectorAll('.aba').forEach(btn => btn.addEventListener('click', () => {
+      app.querySelectorAll('.aba').forEach(b => b.classList.toggle('ativa', b === btn));
+      const alvo = btn.dataset.aba;
+      blocos.forEach(b => {
+        const mostra = alvo === 'todos' || b.dataset.cat === alvo || (alvo === 'videos' && b.dataset.tipo === 'video');
+        b.hidden = !mostra;
+        b.classList.toggle('filtrado', alvo !== 'todos');
+        const g = b.querySelector('.grid-fotos, .grid-videos');
+        g.querySelectorAll('video').forEach(v => v.pause());
+        g.dataset.aberta = alvo === 'todos' ? '0' : '1';
+        if (mostra) montarFileira(g);
+      });
+      const nav = app.querySelector('.abas');
+      if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
   }

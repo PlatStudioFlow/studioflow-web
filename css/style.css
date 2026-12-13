@@ -186,6 +186,29 @@ button[type="submit"]:disabled { background: var(--line); color: var(--ink-soft)
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ---------- telas de entrada no tema do Studio Reino (escuro) ---------- */
+body.entrada {
+  --ink: #F1F2F8; --ink-soft: #A7A3B3; --line: #262B47; --card-bg: #12162B; --bg: #0B0E1F;
+  background: radial-gradient(900px 480px at 80% -10%, rgba(46,134,222,.22), transparent 60%), #0B0E1F;
+  color: var(--ink);
+}
+body.entrada .mark { justify-content: center; margin-bottom: 26px; }
+body.entrada .mark .icon { width: 42px; height: 42px; border-radius: 11px; }
+body.entrada .mark .wordmark { color: #fff; font-size: 22px; }
+body.entrada .mark .wordmark span { color: #6FA0F5; }
+body.entrada .card { border-radius: 16px; padding: 34px 30px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+body.entrada .field input { background: #0B0E1F; border-color: #2A3050; color: var(--ink); }
+body.entrada .field input::placeholder { color: #5E6280; }
+body.entrada .field input:focus { background: #0E1226; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(46,134,222,.25); }
+body.entrada button[type="submit"] { border-radius: 10px; padding: 12px; box-shadow: 0 8px 22px rgba(46,134,222,.35); }
+body.entrada button[type="submit"]:disabled { background: #2A3050; color: #8A8FAE; box-shadow: none; }
+body.entrada .switch a { color: #6FA0F5; }
+body.entrada .status-msg.status-erro { background: rgba(192,71,58,.14); border-color: rgba(192,71,58,.4); color: #F0A39A; }
+body.entrada .status-msg.status-ok { background: rgba(63,139,93,.16); border-color: rgba(63,139,93,.45); color: #9BD8B2; }
+body.entrada .status-msg.status-pendente { background: rgba(217,130,43,.14); border-color: rgba(217,130,43,.4); color: #F2C48F; }
+.voltar-site { display: block; text-align: center; margin-top: 22px; font-size: 13px; font-weight: 600; color: #8A8FAE; text-decoration: none; }
+.voltar-site:hover { color: #fff; }
+
 /* ============================================================
    DASHBOARD — layout com sidebar
    ============================================================ */
