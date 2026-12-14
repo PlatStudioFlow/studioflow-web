@@ -7,6 +7,8 @@
 // (regras do banco valem), então ninguém pede ideias sobre o
 // trabalho de outra conta. A chave da IA fica só no Supabase.
 //
+// Também gera as ideias do Planner mensal (modo "planner").
+//
 // Segredo necessário (Edge Functions > Secrets):
 //   ANTHROPIC_API_KEY = sua chave da API da Anthropic
 // ============================================================
@@ -37,7 +39,9 @@ Deno.serve(async (req) => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return resposta({ error: "Faça login novamente" }, 401);
 
-    const { job_id, modo } = await req.json();
+    const pedidoJson = await req.json();
+    const { job_id, modo } = pedidoJson;
+    if (modo === "planner") return await planner(pedidoJson, chave);
     if (!job_id || !["sugestoes", "30dias"].includes(modo)) return resposta({ error: "Pedido inválido" }, 400);
 
     const { data: job } = await supabase
@@ -78,3 +82,56 @@ Deno.serve(async (req) => {
     return resposta({ error: "Não foi possível gerar agora" }, 500);
   }
 });
+
+// ---------- Planner mensal ----------
+// O sistema já manda os dias do mês e as datas comemorativas; a IA só escreve as ideias.
+const FORMATOS = ["Reels", "Carrossel", "Stories", "Foto", "Vídeo longo"];
+const PILARES = ["Educativo", "Bastidores", "Prova social", "Serviço", "Conexão", "Entretenimento", "Venda", "Data especial"];
+const txt = (v: unknown, max: number) => String(v ?? "").slice(0, max);
+
+async function chamarIA(chave: string, pedido: string, maxTokens: number) {
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "x-api-key": chave, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({ model: MODELO_IA, max_tokens: maxTokens, messages: [{ role: "user", content: pedido }] }),
+  });
+  if (!r.ok) { console.error("Erro da IA:", r.status, await r.text()); return null; }
+  const corpo = await r.json();
+  const texto: string = corpo?.content?.[0]?.text ?? "";
+  return JSON.parse(texto.slice(texto.indexOf("{"), texto.lastIndexOf("}") + 1));
+}
+
+async function planner(b: Record<string, unknown>, chave: string) {
+  const slots = Array.isArray(b.slots) ? b.slots.slice(0, 40) : [];
+  if (!slots.length) return resposta({ error: "Pedido inválido" }, 400);
+  const dias = slots.map((s: Record<string, unknown>, i: number) => {
+    const esp = s.especial as { nome?: string } | null;
+    return `${i + 1}. ${txt(s.data, 10)} (${txt(s.dia_semana, 10)})${esp?.nome ? ` — data especial: ${txt(esp.nome, 80)}` : ""}`;
+  }).join("\n");
+
+  const pedido =
+    `Sou fotógrafo e videomaker em Volta Redonda/RJ e faço a CAPTAÇÃO de conteúdo mensal para um cliente. ` +
+    `Monte o planejamento de conteúdo do mês ${txt(b.mes_nome, 30)} para o Instagram desse cliente.\n` +
+    `Nicho do cliente: ${txt(b.nicho, 120)}.\n` +
+    `Conteúdos por semana: ${Number(b.posts_por_semana) || 3}.\n` +
+    (b.observacoes ? `Observações sobre o cliente (siga com atenção): ${txt(b.observacoes, 1500)}\n` : "") +
+    (b.campanha ? `Campanha do mês: ${txt(b.campanha, 80)}.\n` : "") +
+    `Dias de postagem:\n${dias}\n\n` +
+    `Para CADA dia acima, crie uma ideia de conteúdo que eu consiga GRAVAR em um dia de captação. ` +
+    `Nos dias com data especial, a ideia deve ser sobre aquela data, ligada ao nicho. ` +
+    `Varie os formatos e os pilares e não repita ideias. Português do Brasil, frases curtas e práticas.\n` +
+    `Responda SOMENTE com um JSON: {"itens": [{"formato": "...", "pilar": "...", "titulo": "...", "ideia": "...", "gravar": "..."}]} ` +
+    `com exatamente ${slots.length} itens, na mesma ordem dos dias. ` +
+    `formato: um de ${FORMATOS.join(", ")}. pilar: um de ${PILARES.join(", ")}. ` +
+    `titulo: gancho curto (até 70 caracteres). ideia: o que mostrar e falar (até 260 caracteres). ` +
+    `gravar: dica prática de como gravar (até 160 caracteres).`;
+
+  const json = await chamarIA(chave, pedido, 6000);
+  if (!json || !Array.isArray(json.itens)) return resposta({ error: "A IA não respondeu agora" }, 502);
+  const itens = json.itens.slice(0, slots.length).map((x: Record<string, unknown>) => ({
+    formato: FORMATOS.includes(String(x.formato)) ? String(x.formato) : "Reels",
+    pilar: PILARES.includes(String(x.pilar)) ? String(x.pilar) : "Educativo",
+    titulo: txt(x.titulo, 120), ideia: txt(x.ideia, 500), gravar: txt(x.gravar, 300),
+  }));
+  return resposta({ itens });
+}

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planner — Studio Reino</title>
+<link rel="icon" href="assets/logo-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+<style>
+  .nav-section-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sidebar-text-dim); padding: 16px 12px 4px; }
+  [hidden] { display: none !important; }
+
+  .pl-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .pl-sub { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 22px; max-width: 640px; line-height: 1.5; }
+  .btn-sec { background: var(--surface2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 9px 14px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-sec:hover { background: var(--line); }
+  .btn-sec.perigo { color: var(--error, #C0473A); }
+  .btn-primary:disabled, .btn-sec:disabled { opacity: .55; cursor: not-allowed; }
+
+  /* lista de planners */
+  .pl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .pl-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .pl-card .mes { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+  .pl-card h3 { margin: 0; font-size: 17px; }
+  .pl-card .info { color: var(--ink-soft); font-size: 13px; }
+  .pl-card .acoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .pl-card .acoes button, .pl-card .acoes a { padding: 7px 10px; font-size: 12.5px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; align-self: flex-start; }
+  .pill.pub { background: #E9F5EE; color: #2C6B45; }
+  .pill.rasc { background: var(--surface2); color: var(--ink-soft); }
+  .vazio { background: #fff; border: 1px dashed var(--line); border-radius: 10px; padding: 34px 20px; text-align: center; color: var(--ink-soft); }
+  .aviso-sql { background: #FFF4D6; border: 1px solid #F0DFAE; color: #6B4E00; border-radius: 10px; padding: 16px 18px; font-size: 14px; line-height: 1.55; }
+
+  /* editor */
+  .voltar { background: none; border: none; color: var(--ink-soft); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; margin-bottom: 12px; }
+  .bloco { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  .bloco h2 { font-size: 15px; margin: 0 0 14px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .form-grid .full { grid-column: 1 / -1; }
+  @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
+  .field select, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 14.5px; background: var(--bg); color: var(--ink); }
+  .field textarea { min-height: 74px; resize: vertical; line-height: 1.45; }
+  .field select:focus, .field textarea:focus { outline: none; border-color: var(--blue); background: #fff; }
+  .field input + input { margin-top: 8px; }
+  .qtd { display: flex; gap: 6px; flex-wrap: wrap; }
+  .qtd button { width: 42px; height: 40px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); font: inherit; font-weight: 700; cursor: pointer; color: var(--ink); }
+  .qtd button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .datas { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip-data { background: var(--surface2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; }
+  .chip-data b { color: var(--blue); margin-right: 4px; }
+  .chip-data.camp { background: #FFF0F5; border-color: #F6CFE0; }
+  .chip-data.aviso { color: var(--ink-soft); }
+
+  .gerar-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 4px 0 18px; }
+  .gerar-bar .origem { font-size: 12.5px; color: var(--ink-soft); }
+  .semana-tit { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 20px 0 8px; }
+  .item { display: grid; grid-template-columns: 96px 1fr; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+  .item.esp { border-color: #BFD8F6; box-shadow: inset 3px 0 0 var(--blue); }
+  .item .dia { text-align: center; }
+  .item .dia .num { font-size: 26px; font-weight: 800; line-height: 1; }
+  .item .dia .sem { font-size: 11.5px; color: var(--ink-soft); text-transform: uppercase; font-weight: 700; margin-top: 3px; }
+  .item .dia input[type=date] { width: 96px; font-size: 11px; margin-top: 6px; border: 1px solid var(--line); border-radius: 4px; padding: 2px; color: var(--ink-soft); background: var(--bg); }
+  .item .linha { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .item select, .item input[type=text], .item textarea { border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; font: inherit; font-size: 13.5px; background: var(--bg); color: var(--ink); }
+  .item select { font-size: 12.5px; font-weight: 600; }
+  .item input.tit { width: 100%; font-weight: 700; font-size: 14.5px; margin-bottom: 8px; }
+  .item textarea { width: 100%; min-height: 58px; resize: vertical; line-height: 1.45; }
+  .item .gravar-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); margin: 8px 0 4px; }
+  .item .acoes-item { display: flex; gap: 6px; margin-left: auto; }
+  .item .acoes-item button { padding: 6px 9px; font-size: 12px; }
+  .esp-badge { background: #E8F1FC; color: var(--blue); font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .item select:focus, .item input:focus, .item textarea:focus { outline: none; border-color: var(--blue); background: #fff; }
+  @media (max-width: 600px) { .item { grid-template-columns: 1fr; } .item .dia { display: flex; align-items: baseline; gap: 8px; text-align: left; } .item .dia input[type=date] { width: auto; margin: 0 0 0 auto; font-size: 12px; } .item .acoes-item { margin-left: 0; } }
+
+  .rodape-fixo { position: sticky; bottom: 0; background: rgba(250,249,252,.94); backdrop-filter: blur(6px); border-top: 1px solid var(--line); padding: 12px 0; margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; z-index: 5; }
+  .rodape-fixo .status { font-size: 13px; color: var(--ink-soft); margin-right: auto; }
+
+  .link-box { display: flex; gap: 8px; }
+  .link-box input { flex: 1; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; background: var(--bg); }
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B0E1F">
+</head>
+<body class="app">
+<script type="module" src="js/mobile-nav.js?v=1"></script>
+<script type="module" src="js/search.js?v=1"></script>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="mark"><img src="assets/logo.png" alt="Studio Reino" class="icon"><div class="wordmark">Studio<span>Reino</span></div></div>
+    <div class="tagline">LucasM. Fotografia</div>
+    <nav>
+      <a href="dashboard.html" class="nav-item">Dashboard</a>
+      <div class="nav-section-label">Operação</div>
+      <a href="pipeline.html" class="nav-item">Pipeline</a>
+      <a href="orcamentos.html" class="nav-item">Orçamentos</a>
+      <a href="contratos.html" class="nav-item">Contratos</a>
+      <a href="agenda.html" class="nav-item">Agenda</a>
+      <a href="entregas.html" class="nav-item">Entregas</a>
+      <a href="clientes.html" class="nav-item">Clientes</a>
+      <div class="nav-section-label">Financeiro</div>
+      <a href="financeiro.html" class="nav-item">Financeiro</a>
+      <a href="freelancer.html" class="nav-item">Freelancer</a>
+      <div class="nav-section-label">Organização</div>
+      <a href="conteudo.html" class="nav-item">Conteúdo</a>
+      <a href="planner.html" class="nav-item active">Planner</a>
+      <a href="portfolio.html" class="nav-item">Portfólio</a>
+      <a href="anotacoes.html" class="nav-item">Anotações</a>
+      <a href="tarefas.html" class="nav-item">Tarefas</a>
+      <a href="modelos.html" class="nav-item">Modelos de Pacote</a>
+      <a href="faq.html" class="nav-item">Ajuda / FAQ</a>
+    </nav>
+    <div class="logout">
+      <a href="configuracoes.html" class="nav-item">Configurações</a>
+      <a href="#" class="nav-item" id="btn-logout">Sair</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- ================= LISTA ================= -->
+    <section id="v-lista">
+      <div class="pl-head">
+        <h1 style="font-size:26px;font-weight:800;text-transform:uppercase;margin:0;">Planner</h1>
+        <button class="btn-primary" id="btn-novo" style="width:auto;">+ Novo planner</button>
+      </div>
+      <p class="pl-sub">Planejamento mensal de conteúdo para os clientes do pacote de captação. Escolha o nicho e quantos conteúdos por semana, gere as ideias com base nas datas do mês e envie o link para o cliente.</p>
+      <div id="lista"></div>
+    </section>
+
+    <!-- ================= EDITOR ================= -->
+    <section id="v-editor" hidden>
+      <button class="voltar" id="btn-voltar">← Todos os planners</button>
+      <h1 id="ed-titulo" style="font-size:24px;font-weight:800;margin:0 0 16px;">Novo planner</h1>
+
+      <div class="bloco">
+        <h2>Dados do planner</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-cliente">Cliente</label>
+            <select id="f-cliente"></select>
+            <input type="text" id="f-cliente-nome" placeholder="Nome do cliente ou da empresa" hidden>
+          </div>
+          <div class="field">
+            <label for="f-mes">Mês</label>
+            <input type="month" id="f-mes">
+          </div>
+          <div class="field">
+            <label for="f-nicho">Nicho do cliente</label>
+            <select id="f-nicho"></select>
+            <input type="text" id="f-nicho-outro" placeholder="Digite o nicho (ex.: loja de bicicletas)" hidden>
+          </div>
+          <div class="field">
+            <label>Conteúdos por semana</label>
+            <div class="qtd" id="f-qtd"></div>
+          </div>
+          <div class="field full">
+            <label for="f-obs">Observações <span style="text-transform:none;font-weight:500;letter-spacing:0">(só você vê)</span></label>
+            <textarea id="f-obs" placeholder="Ex.: fecha às segundas; quer focar em festa de 15 anos; o dono não gosta de aparecer em vídeo; promoção da semana do cliente..."></textarea>
+            <small>A IA usa essas observações para personalizar as ideias.</small>
+          </div>
+          <div class="field full">
+            <label for="f-recado">Recado para o cliente <span style="text-transform:none;font-weight:500;letter-spacing:0">(aparece no link)</span></label>
+            <textarea id="f-recado" placeholder="Ex.: Oi, Ana! Esse é o planejamento de maio. Nossa captação fica marcada para a primeira semana. Qualquer ajuste, me chama!"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <h2>Datas do mês para esse nicho</h2>
+        <div class="datas" id="datas"></div>
+      </div>
+
+      <div class="gerar-bar">
+        <button class="btn-primary" id="btn-gerar" style="width:auto;">Gerar ideias do mês</button>
+        <span class="origem" id="origem"></span>
+      </div>
+
+      <div id="itens"></div>
+      <button class="btn-sec" id="btn-add" hidden>+ Adicionar conteúdo</button>
+
+      <div class="rodape-fixo">
+        <span class="status" id="ed-status">Ainda não salvo</span>
+        <button class="btn-sec" id="btn-salvar">Salvar</button>
+        <button class="btn-primary" id="btn-publicar" style="width:auto;">Salvar e gerar link</button>
+        <button class="btn-sec" id="btn-despublicar" hidden>Tirar link do ar</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- modal do link -->
+<div class="modal-overlay form-modal" id="modal-link" style="display:none">
+  <div class="modal-box" style="max-width:520px">
+    <div class="modal-head"><h2>Link do planner</h2></div>
+    <div class="modal-body">
+      <p class="modal-sub">O cliente abre pelo celular, sem precisar de login. Se você editar e salvar o planner, o link mostra a versão nova.</p>
+      <div class="link-box"><input type="text" id="link-url" readonly><button type="button" class="btn-sec" id="link-copiar">Copiar</button></div>
+    </div>
+    <div class="modal-foot">
+      <a class="btn-sec" id="link-abrir" target="_blank" rel="noopener" style="flex:1;justify-content:center;">Ver como o cliente</a>
+      <a class="btn-sec" id="link-whats" target="_blank" rel="noopener" style="flex:1;justify-content:center;background:#25D366;color:#fff;border-color:#25D366;">Enviar no WhatsApp</a>
+      <button type="button" class="btn-sec" id="link-fechar" style="flex:none;">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { supabase } from './js/supabase-client.js?v=5';
+  import { ensureProfileAndTenant, isTenantActiveNow } from './js/auth.js?v=6';
+  import { GRUPOS, acharNicho, montarDias, gerarMesLocal, ideiaPara, datasDoMes, FORMATOS, PILARES, NOME_DIA, NOME_MES, iso, deIso } from './js/planner-dados.js?v=1';
+
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) window.location.href = 'login.html';
+  let tenant;
+  try {
+    const profile = await ensureProfileAndTenant(session.user);
+    tenant = profile.tenants;
+    if (!isTenantActiveNow(tenant)) window.location.href = 'login.html';
+    else if (!tenant.onboarding_completo) window.location.href = 'onboarding.html';
+  } catch (err) { console.error(err); window.location.href = 'login.html'; }
+
+  document.getElementById('btn-logout').addEventListener('click', async (e) => {
+    e.preventDefault(); await supabase.auth.signOut(); window.location.href = 'login.html';
+  });
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const nomeMes = (mesIso) => { const d = deIso(mesIso); return cap(NOME_MES[d.getMonth()]) + ' ' + d.getFullYear(); };
+  const baseUrl = location.href.split('?')[0].split('#')[0].replace(/[^/]*$/, '');
+  const linkDe = (token) => `${baseUrl}plano.html?t=${token}`;
+  const tabelaFalta = (err) => err && (err.code === '42P01' || err.code === 'PGRST205' || (/planners/.test(err.message || '') && /(not exist|schema cache)/i.test(err.message || '')));
+  const AVISO_SQL = `<div class="aviso-sql"><b>Falta um passo no Supabase.</b><br>A tabela do Planner ainda não existe. Abra o Supabase &gt; <b>SQL Editor</b> &gt; <b>New query</b>, cole o conteúdo do arquivo <code>supabase/planner.sql</code> e clique em <b>Run</b>. Depois recarregue esta página.</div>`;
+
+  // ---------------- estado ----------------
+  let clientes = [];
+  let planners = [];
+  let atual = null;        // planner aberto no editor
+  let sujo = false;
+
+  // ---------------- selects fixos ----------------
+  $('f-nicho').innerHTML = '<option value="">Escolha o nicho…</option>' +
+    GRUPOS.map(g => `<optgroup label="${esc(g.nome)}">${g.nichos.map(n => `<option>${esc(n.nome)}</option>`).join('')}</optgroup>`).join('') +
+    '<option value="__outro">Outro (digitar)</option>';
+  $('f-qtd').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<button type="button" data-n="${n}">${n}</button>`).join('');
+
+  async function carregarClientes() {
+    const { data } = await supabase.from('clients').select('id, nome, telefone').order('nome');
+    clientes = data || [];
+    $('f-cliente').innerHTML = '<option value="">Escolha o cliente…</option>' +
+      clientes.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('') +
+      '<option value="__digitar">Digitar outro nome</option>';
+  }
+
+  // ---------------- LISTA ----------------
+  async function carregarLista() {
+    $('lista').innerHTML = '<div class="pipeline-empty">Carregando…</div>';
+    const { data, error } = await supabase.from('planners')
+      .select('id, client_id, cliente_nome, mes, nicho, posts_por_semana, observacoes, recado, itens, publicado, token, updated_at')
+      .order('mes', { ascending: false });
+    if (error) {
+      console.error(error);
+      $('lista').innerHTML = tabelaFalta(error) ? AVISO_SQL : `<div class="vazio">Não foi possível carregar: ${esc(error.message)}</div>`;
+      return;
+    }
+    planners = (data || []).sort((a, b) => String(b.mes).localeCompare(String(a.mes)) || String(a.cliente_nome).localeCompare(String(b.cliente_nome)));
+    if (!planners.length) {
+      $('lista').innerHTML = `<div class="vazio">Nenhum planner ainda.<br><br><button class="btn-primary" style="width:auto" onclick="document.getElementById('btn-novo').click()">Criar o primeiro</button></div>`;
+      return;
+    }
+    $('lista').innerHTML = `<div class="pl-grid">${planners.map(p => `
+      <div class="pl-card">
+        <span class="mes">${esc(nomeMes(p.mes))}</span>
+        <h3>${esc(p.cliente_nome)}</h3>
+        <span class="info">${esc(p.nicho)}</span>
+        <span class="info">${(p.itens || []).length} conteúdos · ${p.posts_por_semana} por semana</span>
+        <span class="pill ${p.publicado ? 'pub' : 'rasc'}">${p.publicado ? 'Link no ar' : 'Rascunho'}</span>
+        <div class="acoes">
+          <button class="btn-sec" data-acao="abrir" data-id="${p.id}">Abrir</button>
+          ${p.publicado ? `<button class="btn-sec" data-acao="link" data-id="${p.id}">Link</button>` : ''}
+          <button class="btn-sec" data-acao="proximo" data-id="${p.id}" title="Cria o planner do mês seguinte com o mesmo cliente, nicho e quantidade">Próximo mês</button>
+          <button class="btn-sec perigo" data-acao="excluir" data-id="${p.id}">Excluir</button>
+        </div>
+      </div>`).join('')}</div>`;
+  }
+
+  $('lista').addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-acao]'); if (!b) return;
+    const p = planners.find(x => x.id === b.dataset.id); if (!p) return;
+    if (b.dataset.acao === 'abrir') abrirEditor(p);
+    if (b.dataset.acao === 'link') abrirModalLink(p);
+    if (b.dataset.acao === 'proximo') {
+      const d = deIso(p.mes); const prox = iso(new Date(d.getFullYear(), d.getMonth() + 1, 1));
+      const ja = planners.find(x => x.mes === prox && (p.client_id ? x.client_id === p.client_id : x.cliente_nome === p.cliente_nome));
+      if (ja) { if (confirm(`Já existe o planner de ${nomeMes(prox)} para ${p.cliente_nome}. Abrir ele?`)) abrirEditor(ja); return; }
+      abrirEditor({ client_id: p.client_id, cliente_nome: p.cliente_nome, mes: prox, nicho: p.nicho, posts_por_semana: p.posts_por_semana, observacoes: p.observacoes, recado: '', itens: [], publicado: false });
+    }
+    if (b.dataset.acao === 'excluir') {
+      if (!confirm(`Excluir o planner de ${nomeMes(p.mes)} de ${p.cliente_nome}?\nSe o link já foi enviado, ele para de funcionar.`)) return;
+      const { error } = await supabase.from('planners').delete().eq('id', p.id);
+      if (error) { alert('Não foi possível excluir: ' + error.message); return; }
+      carregarLista();
+    }
+  });
+
+  $('btn-novo').addEventListener('click', () => {
+    const h = new Date(); const prox = iso(new Date(h.getFullYear(), h.getMonth() + 1, 1));
+    abrirEditor({ client_id: null, cliente_nome: '', mes: prox, nicho: '', posts_por_semana: 3, observacoes: '', recado: '', itens: [], publicado: false });
+  });
+
+  // ---------------- EDITOR ----------------
+  function mostrar(v) { $('v-lista').hidden = v !== 'lista'; $('v-editor').hidden = v !== 'editor'; window.scrollTo(0, 0); }
+
+  function abrirEditor(p) {
+    atual = JSON.parse(JSON.stringify(p));
+    atual.itens = atual.itens || [];
+    // cliente
+    if (atual.client_id && clientes.some(c => c.id === atual.client_id)) { $('f-cliente').value = atual.client_id; $('f-cliente-nome').hidden = true; }
+    else if (atual.cliente_nome) { $('f-cliente').value = '__digitar'; $('f-cliente-nome').hidden = false; $('f-cliente-nome').value = atual.cliente_nome; }
+    else { $('f-cliente').value = ''; $('f-cliente-nome').hidden = true; $('f-cliente-nome').value = ''; }
+    $('f-mes').value = String(atual.mes).slice(0, 7);
+    // nicho
+    const conhecido = [...$('f-nicho').options].some(o => o.value === atual.nicho || o.text === atual.nicho);
+    if (!atual.nicho) { $('f-nicho').value = ''; $('f-nicho-outro').hidden = true; }
+    else if (conhecido) { $('f-nicho').value = atual.nicho; $('f-nicho-outro').hidden = true; }
+    else { $('f-nicho').value = '__outro'; $('f-nicho-outro').hidden = false; $('f-nicho-outro').value = atual.nicho; }
+    marcarQtd(atual.posts_por_semana || 3);
+    $('f-obs').value = atual.observacoes || '';
+    $('f-recado').value = atual.recado || '';
+    $('ed-titulo').textContent = atual.id ? `${atual.cliente_nome} · ${nomeMes(atual.mes)}` : 'Novo planner';
+    $('origem').textContent = '';
+    sujo = false;
+    atualizarDatas(); desenharItens(); atualizarStatus();
+    mostrar('editor');
+  }
+
+  function marcarQtd(n) {
+    atual.posts_por_semana = n;
+    $('f-qtd').querySelectorAll('button').forEach(b => b.classList.toggle('on', Number(b.dataset.n) === n));
+  }
+  $('f-qtd').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; marcarQtd(Number(b.dataset.n)); sujo = true; atualizarDatas(); atualizarStatus(); });
+
+  function lerForm() {
+    const cv = $('f-cliente').value;
+    if (cv && cv !== '__digitar') { const c = clientes.find(x => x.id === cv); atual.client_id = cv; atual.cliente_nome = c ? c.nome : ''; }
+    else { atual.client_id = null; atual.cliente_nome = $('f-cliente-nome').value.trim(); }
+    atual.mes = ($('f-mes').value || iso(new Date()).slice(0, 7)) + '-01';
+    atual.nicho = $('f-nicho').value === '__outro' ? $('f-nicho-outro').value.trim() : $('f-nicho').value;
+    atual.observacoes = $('f-obs').value.trim();
+    atual.recado = $('f-recado').value.trim();
+  }
+
+  $('f-cliente').addEventListener('change', () => { $('f-cliente-nome').hidden = $('f-cliente').value !== '__digitar'; if (!$('f-cliente-nome').hidden) $('f-cliente-nome').focus(); sujo = true; atualizarStatus(); });
+  $('f-nicho').addEventListener('change', () => { $('f-nicho-outro').hidden = $('f-nicho').value !== '__outro'; if (!$('f-nicho-outro').hidden) $('f-nicho-outro').focus(); sujo = true; atualizarDatas(); atualizarStatus(); });
+  ['f-cliente-nome', 'f-nicho-outro', 'f-obs', 'f-recado'].forEach(id => $(id).addEventListener('input', () => { sujo = true; atualizarStatus(); }));
+  $('f-nicho-outro').addEventListener('change', atualizarDatas);
+  $('f-mes').addEventListener('change', () => { sujo = true; atualizarDatas(); atualizarStatus(); });
+
+  function anoMes() { const [a, m] = ($('f-mes').value || '').split('-').map(Number); return [a, m]; }
+
+  function atualizarDatas() {
+    lerForm();
+    const [a, m] = anoMes();
+    if (!a || !atual.nicho) { $('datas').innerHTML = '<span style="color:var(--ink-soft);font-size:13.5px;">Escolha o mês e o nicho para ver as datas.</span>'; return; }
+    const { datas, campanha } = datasDoMes(a, m, atual.nicho);
+    const chips = datas.map(d => `<span class="chip-data ${d.peso === 0 ? 'aviso' : ''}"><b>${deIso(d.data).getDate()}/${m}</b>${esc(d.nome)}</span>`);
+    if (campanha) chips.unshift(`<span class="chip-data camp"><b>Mês todo</b>${esc(campanha.nome)} · ${esc(campanha.tema)}</span>`);
+    $('datas').innerHTML = chips.join('') || '<span style="color:var(--ink-soft);font-size:13.5px;">Nenhuma data comemorativa forte para esse nicho neste mês. As ideias seguem os pilares de conteúdo.</span>';
+  }
+
+  // ---------------- itens ----------------
+  function semanaDe(dataIso) { // semana do mês começando na segunda
+    const d = deIso(dataIso); const prim = new Date(d.getFullYear(), d.getMonth(), 1);
+    const offset = (prim.getDay() + 6) % 7; return Math.floor((d.getDate() - 1 + offset) / 7) + 1;
+  }
+  function desenharItens() {
+    const box = $('itens');
+    atual.itens.sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    $('btn-add').hidden = !atual.itens.length;
+    if (!atual.itens.length) { box.innerHTML = '<div class="vazio">Preencha os dados acima e clique em <b>Gerar ideias do mês</b>.</div>'; return; }
+    let html = '', sem = 0;
+    for (const it of atual.itens) {
+      const s = semanaDe(it.data);
+      if (s !== sem) { sem = s; html += `<div class="semana-tit">Semana ${s}</div>`; }
+      const d = deIso(it.data);
+      html += `
+      <div class="item ${it.especial ? 'esp' : ''}" data-id="${it.id}">
+        <div class="dia"><div class="num">${d.getDate()}</div><div class="sem">${NOME_DIA[d.getDay()].slice(0, 3)}</div>
+          <input type="date" data-k="data" value="${esc(it.data)}" title="Mudar o dia"></div>
+        <div>
+          <div class="linha">
+            <select data-k="formato">${FORMATOS.map(f => `<option ${f === it.formato ? 'selected' : ''}>${f}</option>`).join('')}</select>
+            <select data-k="pilar">${PILARES.map(f => `<option ${f === it.pilar ? 'selected' : ''}>${f}</option>`).join('')}</select>
+            ${it.especial ? `<span class="esp-badge">★ ${esc(it.especial)}</span>` : ''}
+            <span class="acoes-item">
+              <button type="button" class="btn-sec" data-acao="trocar" title="Gerar outra ideia para este dia">↻ Trocar ideia</button>
+              <button type="button" class="btn-sec perigo" data-acao="remover" title="Remover este conteúdo">✕</button>
+            </span>
+          </div>
+          <input type="text" class="tit" data-k="titulo" value="${esc(it.titulo)}" placeholder="Título / gancho">
+          <textarea data-k="ideia" placeholder="O que mostrar e falar">${esc(it.ideia)}</textarea>
+          <div class="gravar-lbl">Como gravar</div>
+          <input type="text" data-k="gravar" value="${esc(it.gravar)}" placeholder="Dica de gravação" style="width:100%">
+        </div>
+      </div>`;
+    }
+    box.innerHTML = html;
+  }
+
+  $('itens').addEventListener('input', (e) => {
+    const el = e.target; const k = el.dataset.k; if (!k) return;
+    const it = atual.itens.find(x => x.id === el.closest('.item').dataset.id); if (!it) return;
+    it[k] = el.value; sujo = true; atualizarStatus();
+    if (k === 'data' && el.value) { desenharItens(); }
+  });
+  $('itens').addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') { sujo = true; atualizarStatus(); } });
+  $('itens').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-acao]'); if (!b) return;
+    const card = b.closest('.item'); const i = atual.itens.findIndex(x => x.id === card.dataset.id); if (i < 0) return;
+    const it = atual.itens[i];
+    if (b.dataset.acao === 'remover') { atual.itens.splice(i, 1); }
+    if (b.dataset.acao === 'trocar') {
+      lerForm();
+      // data especial continua sendo sobre a data; os outros ganham uma ideia nova qualquer
+      const novo = it.especial ? ideiaPara({ data: it.data, especial: { nome: it.especial }, variar: true }, atual.nicho) : ideiaPara({ data: it.data, especial: null }, atual.nicho);
+      novo.id = it.id; atual.itens[i] = novo;
+    }
+    sujo = true; desenharItens(); atualizarStatus();
+  });
+  $('btn-add').addEventListener('click', () => {
+    lerForm();
+    const ult = atual.itens.length ? atual.itens[atual.itens.length - 1].data : atual.mes;
+    const [a, m] = anoMes(); const fim = new Date(a, m, 0);
+    let d = deIso(ult); d = new Date(d.getFullYear(), d.getMonth(), Math.min(d.getDate() + 1, fim.getDate()));
+    const novo = ideiaPara({ data: iso(d), especial: null }, atual.nicho);
+    atual.itens.push(novo); sujo = true; desenharItens(); atualizarStatus();
+    document.querySelector(`.item[data-id="${novo.id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // ---------------- gerar (IA quando ligada; senão, modelos) ----------------
+  let iaIndisponivel = false;
+  $('btn-gerar').addEventListener('click', async () => {
+    lerForm();
+    const [a, m] = anoMes();
+    if (!a) { alert('Escolha o mês.'); return; }
+    if (!atual.nicho) { alert('Escolha o nicho do cliente.'); return; }
+    if (atual.itens.length && !confirm('Isso troca as ideias atuais por ideias novas. Continuar?')) return;
+    const { slots, campanha } = montarDias(a, m, atual.posts_por_semana, atual.nicho);
+    const btn = $('btn-gerar'); btn.disabled = true; btn.textContent = 'Gerando…';
+    $('itens').innerHTML = '<div class="vazio">Montando o mês…</div>';
+    let itens = null, origem = 'modelos';
+    if (!iaIndisponivel) {
+      try {
+        const { data, error } = await supabase.functions.invoke('gerar-conteudo', { body: {
+          modo: 'planner', nicho: atual.nicho, observacoes: atual.observacoes, posts_por_semana: atual.posts_por_semana,
+          mes_nome: NOME_MES[m - 1] + ' de ' + a, campanha: campanha ? `${campanha.nome} (${campanha.tema})` : '',
+          slots: slots.map(s => ({ data: s.data, dia_semana: NOME_DIA[deIso(s.data).getDay()], especial: s.especial ? { nome: s.especial.nome } : null })),
+        } });
+        if (!error && data && Array.isArray(data.itens) && data.itens.length) {
+          const local = gerarMesLocal(slots, atual.nicho);
+          itens = slots.map((s, i) => {
+            const x = data.itens[i];
+            if (!x || !x.titulo) return local[i];
+            return { id: local[i].id, data: s.data, especial: s.especial ? s.especial.nome : null, formato: x.formato, pilar: s.especial ? 'Data especial' : x.pilar, titulo: x.titulo, ideia: x.ideia, gravar: x.gravar };
+          });
+          origem = 'ia';
+        } else { console.warn('IA indisponível, usando modelos:', error || data?.error); iaIndisponivel = true; }
+      } catch (err) { console.warn('IA indisponível, usando modelos:', err); iaIndisponivel = true; }
+    }
+    if (!itens) itens = gerarMesLocal(slots, atual.nicho);
+    atual.itens = itens;
+    $('origem').textContent = origem === 'ia' ? '✓ Ideias geradas com IA. Edite o que quiser.' : 'Ideias geradas pelos modelos do sistema (a IA não está ligada). Edite o que quiser ou use "Trocar ideia".';
+    btn.disabled = false; btn.textContent = 'Gerar ideias de novo';
+    sujo = true; desenharItens(); atualizarStatus();
+  });
+
+  // ---------------- salvar / publicar ----------------
+  function atualizarStatus() {
+    const t = atual.id ? (atual.publicado ? 'Link no ar' : 'Rascunho salvo') : 'Ainda não salvo';
+    $('ed-status').textContent = t + (sujo ? ' · alterações não salvas' : '');
+    $('btn-publicar').textContent = atual.publicado ? 'Salvar e ver link' : 'Salvar e gerar link';
+    $('btn-despublicar').hidden = !atual.publicado;
+    $('btn-gerar').textContent = atual.itens.length ? 'Gerar ideias de novo' : 'Gerar ideias do mês';
+  }
+
+  async function salvar(publicar) {
+    lerForm();
+    if (!atual.cliente_nome) { alert('Escolha ou digite o cliente.'); return false; }
+    if (!atual.nicho) { alert('Escolha o nicho do cliente.'); return false; }
+    if (publicar && !atual.itens.length) { alert('Gere as ideias do mês antes de enviar o link.'); return false; }
+    const registro = {
+      client_id: atual.client_id, cliente_nome: atual.cliente_nome, mes: atual.mes, nicho: atual.nicho,
+      posts_por_semana: atual.posts_por_semana, observacoes: atual.observacoes || null, recado: atual.recado || null,
+      itens: atual.itens.map(({ id, data, formato, pilar, especial, titulo, ideia, gravar }) => ({ id, data, formato, pilar, especial: especial || null, titulo, ideia, gravar })),
+      publicado: publicar ? true : !!atual.publicado, updated_at: new Date().toISOString(),
+    };
+    const bS = $('btn-salvar'), bP = $('btn-publicar'); bS.disabled = bP.disabled = true;
+    try {
+      let res;
+      if (atual.id) res = await supabase.from('planners').update(registro).eq('id', atual.id).select('id, token, publicado').single();
+      else res = await supabase.from('planners').insert({ ...registro, tenant_id: tenant.id }).select('id, token, publicado').single();
+      if (res.error) {
+        if (tabelaFalta(res.error)) { alert('A tabela do Planner ainda não existe no seu Supabase. Rode o arquivo supabase/planner.sql no SQL Editor.'); return false; }
+        throw res.error;
+      }
+      atual.id = res.data.id; atual.token = res.data.token; atual.publicado = registro.publicado;
+      sujo = false; atualizarStatus();
+      $('ed-titulo').textContent = `${atual.cliente_nome} · ${nomeMes(atual.mes)}`;
+      return true;
+    } catch (err) {
+      console.error(err); alert('Não foi possível salvar: ' + (err.message || err)); return false;
+    } finally { bS.disabled = bP.disabled = false; }
+  }
+  $('btn-salvar').addEventListener('click', async () => { if (await salvar(false)) { $('ed-status').textContent += ' ✓'; } });
+  $('btn-publicar').addEventListener('click', async () => { if (await salvar(true)) abrirModalLink(atual); });
+  $('btn-despublicar').addEventListener('click', async () => {
+    if (!confirm('O cliente não vai mais conseguir abrir o link até você gerar de novo. Continuar?')) return;
+    const { error } = await supabase.from('planners').update({ publicado: false }).eq('id', atual.id);
+    if (error) { alert('Não foi possível: ' + error.message); return; }
+    atual.publicado = false; atualizarStatus();
+  });
+  $('btn-voltar').addEventListener('click', () => {
+    if (sujo && !confirm('Há alterações não salvas. Sair mesmo assim?')) return;
+    mostrar('lista'); carregarLista();
+  });
+  window.addEventListener('beforeunload', (e) => { if (sujo && !$('v-editor').hidden) { e.preventDefault(); e.returnValue = ''; } });
+
+  // ---------------- modal do link ----------------
+  function telefoneWhats(tel) { let n = String(tel || '').replace(/\D/g, ''); if (!n) return ''; if (n.length <= 11) n = '55' + n; return n; }
+  function abrirModalLink(p) {
+    const url = linkDe(p.token);
+    $('link-url').value = url; $('link-abrir').href = url;
+    const c = clientes.find(x => x.id === p.client_id);
+    const primeiro = String(p.cliente_nome || '').split(' ')[0];
+    const msg = `Olá${primeiro ? ', ' + primeiro : ''}! Segue o planejamento de conteúdo de ${NOME_MES[deIso(p.mes).getMonth()]} que preparei para vocês:\n${url}`;
+    $('link-whats').href = `https://wa.me/${telefoneWhats(c && c.telefone)}?text=${encodeURIComponent(msg)}`;
+    $('modal-link').style.display = 'flex';
+  }
+  $('link-fechar').addEventListener('click', () => $('modal-link').style.display = 'none');
+  $('modal-link').addEventListener('click', (e) => { if (e.target.id === 'modal-link') e.target.style.display = 'none'; });
+  $('link-copiar').addEventListener('click', async () => {
+    const inp = $('link-url');
+    try { await navigator.clipboard.writeText(inp.value); } catch { inp.select(); document.execCommand('copy'); }
+    const b = $('link-copiar'); b.textContent = 'Copiado ✓'; setTimeout(() => b.textContent = 'Copiar', 1600);
+  });
+
+  await carregarClientes();
+  carregarLista();
+</script>
+</body>
+</html>

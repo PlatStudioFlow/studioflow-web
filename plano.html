@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Planejamento de conteúdo — LucasM. Fotografia</title>
+<meta property="og:title" content="Planejamento de conteúdo do mês">
+<meta property="og:description" content="Seu planejamento mensal de conteúdo, preparado pela LucasM. Fotografia.">
+<meta property="og:image" content="https://studioreino.com.br/assets/og/lucasmendesfotografia.jpg">
+<link rel="icon" href="assets/logo-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0B0E1F">
+<style>
+  :root { --ink: #171A2B; --soft: #626779; --faint: #9A9EAD; --line: #E4E6EE; --bg: #F5F6FA; --navy: #0B0E1F; --blue: #2E86DE; --blue2: #6FA0F5;
+          --reels: #D6336C; --carrossel: #2E86DE; --stories: #E58A00; --foto: #2F9461; --video: #7B5BD6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+
+  .topo { background: radial-gradient(1200px 400px at 80% -10%, #1C2C66 0%, transparent 60%), var(--navy); color: #fff; padding: 26px 18px 70px; }
+  .topo .in { max-width: 880px; margin: 0 auto; }
+  .topo .logo { height: 46px; filter: invert(1); opacity: .95; }
+  .topo .kicker { margin: 34px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue2); }
+  .topo h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.02; margin: 0; letter-spacing: -.02em; font-weight: 800; }
+  .topo .para { margin: 12px 0 0; font-size: 17px; color: #C9CCDA; }
+  .topo .para b { color: #fff; }
+  .nicho { display: inline-block; margin-top: 14px; font-size: 12.5px; font-weight: 600; color: #DCE6FF; background: rgba(111,160,245,.14); border: 1px solid rgba(111,160,245,.3); border-radius: 999px; padding: 5px 12px; }
+
+  .wrap { max-width: 880px; margin: -44px auto 0; padding: 0 14px 50px; position: relative; }
+  .resumo { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgba(15,20,50,.08); overflow: hidden; }
+  .resumo div { padding: 16px 12px; text-align: center; border-right: 1px solid var(--line); }
+  .resumo div:last-child { border-right: none; }
+  .resumo b { display: block; font-size: 26px; font-weight: 800; }
+  .resumo span { font-size: 12px; color: var(--soft); }
+
+  .recado { background: #fff; border-radius: 14px; padding: 18px 20px; margin-top: 14px; border-left: 4px solid var(--blue); font-size: 15px; line-height: 1.55; white-space: pre-line; }
+  .recado small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; white-space: normal; }
+
+  h2 { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin: 30px 0 12px; }
+  .especiais { display: flex; gap: 8px; flex-wrap: wrap; }
+  .especiais span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font-size: 13.5px; }
+  .especiais b { color: var(--blue); margin-right: 4px; }
+
+  /* calendário */
+  .cal { background: #fff; border-radius: 14px; padding: 14px; }
+  .cal .dias-sem, .cal .grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .cal .dias-sem div { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--faint); text-align: center; padding-bottom: 4px; }
+  .cal .cel { min-height: 62px; border-radius: 8px; background: var(--bg); padding: 6px; font-size: 12px; color: var(--faint); display: flex; flex-direction: column; gap: 3px; }
+  .cal .cel.vazia { background: transparent; }
+  .cal .cel.tem { background: #EEF4FD; color: var(--ink); cursor: pointer; transition: transform .15s; }
+  .cal .cel.tem:hover { transform: translateY(-2px); }
+  .cal .cel .n { font-weight: 700; }
+  .cal .tag { font-size: 10.5px; font-weight: 700; color: #fff; border-radius: 4px; padding: 2px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal .estrela { font-size: 10px; color: var(--blue); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 560px) { .cal .cel { min-height: 46px; padding: 4px; } .cal .tag { font-size: 0; height: 6px; padding: 0; } .cal .estrela { display: none; } }
+
+  .legenda { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--soft); }
+  .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+  /* lista */
+  .semana { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin: 22px 0 10px; }
+  .card { display: grid; grid-template-columns: 62px 1fr; gap: 16px; background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 10px; scroll-margin-top: 14px; transition: box-shadow .3s; }
+  .card.destaque { box-shadow: 0 0 0 2px var(--blue); }
+  .card .data { text-align: center; }
+  .card .data b { display: block; font-size: 30px; line-height: 1; font-weight: 800; }
+  .card .data span { font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--soft); }
+  .card .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .fmt { font-size: 11.5px; font-weight: 700; color: #fff; border-radius: 999px; padding: 3px 10px; }
+  .pilar { font-size: 12px; color: var(--soft); }
+  .esp { font-size: 11.5px; font-weight: 700; color: var(--blue); background: #E8F1FC; border-radius: 999px; padding: 3px 10px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; }
+  .card p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #3A3F52; }
+  .card .grav { margin-top: 10px; font-size: 13px; color: var(--soft); background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+  .card .grav b { color: var(--ink); }
+  @media (max-width: 560px) { .card { grid-template-columns: 46px 1fr; gap: 12px; padding: 15px; } .card .data b { font-size: 24px; } }
+
+  .acoes { display: flex; justify-content: center; margin-top: 26px; }
+  .btn { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 11px 18px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; color: var(--ink); }
+  .rodape { text-align: center; color: var(--faint); font-size: 12.5px; margin-top: 30px; line-height: 1.7; }
+  .rodape a { color: var(--soft); text-decoration: none; }
+  .rodape a b { color: var(--ink); }
+  .msg { max-width: 460px; margin: 80px auto; background: #fff; border-radius: 14px; padding: 26px; text-align: center; color: var(--soft); line-height: 1.55; }
+  .msg b { color: var(--ink); display: block; font-size: 18px; margin-bottom: 6px; }
+
+  @media print {
+    body { background: #fff; }
+    .topo { background: #fff; color: #000; padding: 0 0 10px; }
+    .topo .logo { filter: none; } .topo .para, .nicho { color: #333; } .nicho { border-color: #ccc; background: none; }
+    .wrap { margin-top: 10px; } .resumo, .recado, .cal, .card { box-shadow: none; border: 1px solid #ddd; }
+    .acoes, .cal-sec { display: none; } .card { break-inside: avoid; }
+    .fmt { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div id="app"><div class="msg">Carregando o planejamento…</div></div>
+
+<script type="module">
+  import { supabase } from './js/supabase-client.js?v=5';
+
+  const app = document.getElementById('app');
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  const COR = { 'Reels': 'var(--reels)', 'Carrossel': 'var(--carrossel)', 'Stories': 'var(--stories)', 'Foto': 'var(--foto)', 'Vídeo longo': 'var(--video)' };
+  const deIso = (s) => { const [a, m, d] = String(s).slice(0, 10).split('-').map(Number); return new Date(a, m - 1, d); };
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  function erro(titulo, texto) { app.innerHTML = `<div class="msg"><b>${titulo}</b>${texto}</div>`; }
+
+  const token = new URLSearchParams(location.search).get('t') || '';
+  if (!/^[0-9a-f-]{36}$/i.test(token)) erro('Link incompleto', 'Confira se você copiou o link inteiro que recebeu.');
+  else {
+    const { data, error } = await supabase.rpc('planner_por_token', { p_token: token });
+    const p = Array.isArray(data) ? data[0] : data;
+    if (error) { console.error(error); erro('Não foi possível abrir agora', 'Tente de novo em alguns minutos.'); }
+    else if (!p) erro('Planejamento indisponível', 'Este link não está mais ativo. Fale com quem te enviou para receber o link atualizado.');
+    else desenhar(p);
+  }
+
+  function semanaDe(d) { const prim = new Date(d.getFullYear(), d.getMonth(), 1); return Math.floor((d.getDate() - 1 + (prim.getDay() + 6) % 7) / 7) + 1; }
+
+  function desenhar(p) {
+    const mes = deIso(p.mes); const nomeMes = cap(MESES[mes.getMonth()]);
+    const itens = (p.itens || []).slice().sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    const esp = itens.filter(i => i.especial);
+    document.title = `Conteúdo de ${MESES[mes.getMonth()]} — ${p.cliente_nome}`;
+
+    // calendário (semana começando na segunda)
+    const ult = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
+    const pulo = (mes.getDay() + 6) % 7;
+    let cels = '';
+    for (let i = 0; i < pulo; i++) cels += '<div class="cel vazia"></div>';
+    for (let d = 1; d <= ult; d++) {
+      const doDia = itens.filter(i => deIso(i.data).getDate() === d && deIso(i.data).getMonth() === mes.getMonth());
+      if (!doDia.length) { cels += `<div class="cel"><span class="n">${d}</span></div>`; continue; }
+      cels += `<div class="cel tem" data-ir="${esc(doDia[0].id)}"><span class="n">${d}</span>${doDia.map(i => `<span class="tag" style="background:${COR[i.formato] || 'var(--blue)'}">${esc(i.formato)}</span>`).join('')}${doDia.find(i => i.especial) ? `<span class="estrela">★ ${esc(doDia.find(i => i.especial).especial)}</span>` : ''}</div>`;
+    }
+    const usados = [...new Set(itens.map(i => i.formato))];
+
+    let lista = '', sem = 0;
+    for (const i of itens) {
+      const d = deIso(i.data); const s = semanaDe(d);
+      if (s !== sem) { sem = s; lista += `<div class="semana">Semana ${s}</div>`; }
+      lista += `
+        <article class="card" id="c-${esc(i.id)}">
+          <div class="data"><b>${d.getDate()}</b><span>${DIAS[d.getDay()]}</span></div>
+          <div>
+            <div class="tags"><span class="fmt" style="background:${COR[i.formato] || 'var(--blue)'}">${esc(i.formato)}</span>
+              ${i.especial ? `<span class="esp">★ ${esc(i.especial)}</span>` : `<span class="pilar">${esc(i.pilar || '')}</span>`}</div>
+            <h3>${esc(i.titulo)}</h3>
+            <p>${esc(i.ideia)}</p>
+            ${i.gravar ? `<div class="grav"><b>Na gravação:</b> ${esc(i.gravar)}</div>` : ''}
+          </div>
+        </article>`;
+    }
+
+    app.innerHTML = `
+      <header class="topo"><div class="in">
+        <img class="logo" src="assets/logo-contrato.png" alt="LucasM. Fotografia">
+        <div class="kicker">Planejamento de conteúdo</div>
+        <h1>${esc(nomeMes)} ${mes.getFullYear()}</h1>
+        <p class="para">Preparado para <b>${esc(p.cliente_nome)}</b></p>
+        <span class="nicho">${esc(p.nicho)}</span>
+      </div></header>
+      <main class="wrap">
+        <div class="resumo">
+          <div><b>${itens.length}</b><span>conteúdos no mês</span></div>
+          <div><b>${p.posts_por_semana}</b><span>por semana</span></div>
+          <div><b>${esp.length}</b><span>datas especiais</span></div>
+        </div>
+        ${p.recado ? `<div class="recado"><small>Recado</small>${esc(p.recado)}</div>` : ''}
+        ${esp.length ? `<h2>Datas especiais do mês</h2><div class="especiais">${esp.map(i => `<span><b>${deIso(i.data).getDate()}/${mes.getMonth() + 1}</b>${esc(i.especial)}</span>`).join('')}</div>` : ''}
+        <div class="cal-sec">
+          <h2>Calendário</h2>
+          <div class="cal">
+            <div class="dias-sem">${['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'].map(x => `<div>${x}</div>`).join('')}</div>
+            <div class="grade">${cels}</div>
+          </div>
+          <div class="legenda">${usados.map(f => `<span><i style="background:${COR[f] || 'var(--blue)'}"></i>${esc(f)}</span>`).join('')}</div>
+        </div>
+        <h2>Conteúdos do mês</h2>
+        ${lista || '<div class="msg" style="margin:0">Os conteúdos deste mês ainda estão sendo preparados.</div>'}
+        <div class="acoes"><button class="btn" onclick="window.print()">Salvar em PDF</button></div>
+        <div class="rodape">Planejado por LucasM. Fotografia<br><a href="https://studioreino.com.br/">Um sistema <b>Studio Reino</b></a></div>
+      </main>`;
+
+    app.querySelectorAll('.cel.tem').forEach(c => c.addEventListener('click', () => {
+      const alvo = document.getElementById('c-' + c.dataset.ir); if (!alvo) return;
+      alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      alvo.classList.add('destaque'); setTimeout(() => alvo.classList.remove('destaque'), 1800);
+    }));
+  }
+</script>
+</body>
+</html>
