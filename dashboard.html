@@ -36,6 +36,21 @@
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B0E1F">
+<style>
+  .aviso-receber { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin: 0 0 18px; }
+  .aviso-receber.tem-atraso { border-color:#E9B4AC; box-shadow: inset 4px 0 0 #C0473A; }
+  .aviso-receber .ar-head { font-weight:800; font-size:14.5px; margin-bottom:8px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .aviso-receber .ar-head a { margin-left:auto; font-size:12.5px; font-weight:600; color:var(--blue); text-decoration:none; }
+  .aviso-receber .ar-item { display:flex; gap:10px; align-items:center; padding:7px 0; border-top:1px solid var(--line); font-size:13.5px; text-decoration:none; color:var(--ink); }
+  .aviso-receber .ar-item:first-of-type { border-top:none; }
+  .aviso-receber .ar-item:hover .ar-nome { text-decoration:underline; }
+  .aviso-receber .ar-tag { font-size:11px; font-weight:700; border-radius:999px; padding:3px 9px; white-space:nowrap; }
+  .aviso-receber .ar-tag.atrasado { background:#FBE9E6; color:#A33A2E; }
+  .aviso-receber .ar-tag.vence_breve { background:#FFF4D6; color:#8A6300; }
+  .aviso-receber .ar-info { color:var(--ink-soft); font-size:12.5px; }
+  .aviso-receber .ar-valor { margin-left:auto; font-weight:700; white-space:nowrap; }
+  .modal-section-label.receber { color:#A33A2E; }
+</style>
 </head>
 <body class="app">
 <script type="module" src="js/mobile-nav.js?v=1"></script>
@@ -91,6 +106,8 @@
     <div class="stat-grid" id="stat-grid">
       <div class="stat-card"><div class="num">—</div><div class="label">carregando...</div></div>
     </div>
+
+    <div class="aviso-receber" id="aviso-receber" style="display:none"></div>
 
     <div class="aviso-parado" id="aviso-orcamentos-parados" style="display:none"></div>
 
@@ -364,6 +381,49 @@
           <div class="meta">${contagensFreela[f.id]} trabalho(s) · ${fmtMoney(totaisFreela[f.id])}</div>
         </div>`).join('')
     : `<div class="modal-empty">Nenhum pagamento em aberto.</div>`;
+
+  // --- Alerta de vencimentos (valores a receber) ---
+  let alertasReceber = [];
+  try {
+    const { calcular, diasAte } = await import('./js/recebimentos.js?v=1');
+    const { data: recs, error: errRec } = await supabase.from('recebimentos').select('*');
+    if (!errRec) {
+      alertasReceber = (recs || []).map(r => ({ ...r, calc: calcular(r) }))
+        .filter(r => r.calc.status === 'atrasado' || r.calc.status === 'vence_breve')
+        .sort((a, b) => (a.calc.status === 'atrasado' ? 0 : 1) - (b.calc.status === 'atrasado' ? 0 : 1) || (a.calc.proxima?.vencimento || '').localeCompare(b.calc.proxima?.vencimento || ''));
+      const el = document.getElementById('aviso-receber');
+      if (alertasReceber.length) {
+        const atrasados = alertasReceber.filter(r => r.calc.status === 'atrasado');
+        const info = (r) => {
+          if (r.calc.status === 'atrasado') {
+            const p = r.calc.parcelas.find(x => x.status === 'atrasada'); const d = -diasAte(p.vencimento);
+            return { txt: `venceu ${formatarDataCurta(p.vencimento)} · ${d} dia${d === 1 ? '' : 's'} de atraso`, valor: r.calc.atrasado };
+          }
+          const d = diasAte(r.calc.proxima.vencimento);
+          return { txt: d === 0 ? 'vence hoje' : d === 1 ? 'vence amanhã' : `vence ${formatarDataCurta(r.calc.proxima.vencimento)} (em ${d} dias)`, valor: r.calc.proxima.valor };
+        };
+        el.className = 'aviso-receber' + (atrasados.length ? ' tem-atraso' : '');
+        el.innerHTML = `
+          <div class="ar-head">${atrasados.length ? (atrasados.length === 1 ? '⚠ 1 pagamento atrasado' : `⚠ ${atrasados.length} pagamentos atrasados`) : '💰 Pagamentos vencendo nos próximos 7 dias'}${atrasados.length && alertasReceber.length > atrasados.length ? ` <span class="ar-info">+ ${alertasReceber.length - atrasados.length} vencendo em breve</span>` : ''}<a href="financeiro.html">Ver no Financeiro →</a></div>
+          ${alertasReceber.slice(0, 6).map(r => { const i = info(r); return `
+            <a class="ar-item" href="financeiro.html?rec=${r.id}">
+              <span class="ar-tag ${r.calc.status}">${r.calc.status === 'atrasado' ? 'Atrasado' : 'Vence em breve'}</span>
+              <span><span class="ar-nome">${escapeHtml(r.descricao)}</span><br><span class="ar-info">${escapeHtml(r.cliente_nome)} · ${i.txt}</span></span>
+              <span class="ar-valor">${fmtMoney(i.valor)}</span>
+            </a>`; }).join('')}`;
+        el.style.display = '';
+      } else el.style.display = 'none';
+    }
+  } catch (err) { console.warn('Alerta de vencimentos:', err); }
+
+  if (alertasReceber.length) {
+    corpoModal = `<div class="modal-section-label receber">Recebimentos atrasados ou vencendo (${alertasReceber.length})</div>` +
+      alertasReceber.map(r => `
+        <div class="modal-item">
+          <div class="title">${escapeHtml(r.descricao)}</div>
+          <div class="meta">${r.calc.status === 'atrasado' ? `${fmtMoney(r.calc.atrasado)} atrasado` : `${fmtMoney(r.calc.proxima.valor)} · vence ${formatarDataCurta(r.calc.proxima.vencimento)}`}</div>
+        </div>`).join('') + corpoModal;
+  }
 
   document.getElementById('modal-body').innerHTML = corpoModal;
 

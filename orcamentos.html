@@ -168,6 +168,7 @@
     <div class="modal-foot">
       <button type="button" class="btn-danger" id="btn-excluir-job" style="display:none">Excluir trabalho</button>
       <button type="button" class="btn-ghost" id="btn-pdf-job">Gerar PDF</button>
+      <button type="button" class="btn-ghost" id="btn-alerta-job" style="display:none" title="Controlar o que falta receber deste trabalho">Alerta de vencimento</button>
       <div class="spacer"></div>
       <button type="button" class="btn-secondary" id="btn-cancelar-job">Cancelar</button>
       <button type="submit" form="form-job" id="btn-salvar-job">Salvar</button>
@@ -407,6 +408,10 @@
     if (jobId) {
       document.getElementById('modal-titulo').textContent = 'Editar trabalho';
       document.getElementById('btn-excluir-job').style.display = '';
+      const btnAlerta = document.getElementById('btn-alerta-job');
+      btnAlerta.style.display = ''; btnAlerta.textContent = 'Alerta de vencimento';
+      supabase.from('recebimentos').select('id').eq('job_id', jobId).maybeSingle()
+        .then(({ data }) => { if (data) btnAlerta.textContent = 'Ver alerta de vencimento'; });
 
       const { data: job } = await supabase.from('jobs').select('*').eq('id', jobId).single();
       const { data: pkgs } = await supabase.from('packages').select('*').eq('job_id', jobId).order('ordem');
@@ -427,6 +432,7 @@
     } else {
       document.getElementById('modal-titulo').textContent = 'Novo trabalho';
       document.getElementById('btn-excluir-job').style.display = 'none';
+      document.getElementById('btn-alerta-job').style.display = 'none';
       document.getElementById('f-etapa').value = 'contrato';
       document.getElementById('f-tipo').value = '';
       document.getElementById('f-data').value = '';
@@ -536,6 +542,16 @@
       statusEl.className = 'status-msg status-erro';
       statusEl.textContent = 'Não foi possível salvar. Tente novamente.';
     }
+  });
+
+  // Alerta de vencimento: salva o orçamento e abre o "A receber" no Financeiro
+  document.getElementById('btn-alerta-job').addEventListener('click', async () => {
+    if (!editandoId) return;
+    const jobData = collectJobData();
+    if (!jobData) return;
+    try { await salvarJobEPacotes(jobData, collectPackages()); }
+    catch (err) { console.error(err); statusEl.className = 'status-msg status-erro'; statusEl.textContent = 'Não foi possível salvar o orçamento antes de abrir o alerta.'; return; }
+    window.location.href = 'financeiro.html?receber=' + encodeURIComponent(editandoId);
   });
 
   document.getElementById('btn-excluir-job').addEventListener('click', async () => {

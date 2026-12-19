@@ -72,6 +72,8 @@
       <h1 style="font-size:26px;font-weight:800;text-transform:uppercase;margin:0;">Financeiro</h1>
     </div>
 
+    <section id="area-receber"><div class="rec-vazio" style="background:#fff;border:1px dashed var(--line);border-radius:10px;padding:22px;color:var(--ink-soft);margin-bottom:28px;">Carregando valores a receber...</div></section>
+
     <div class="fin-filter">
       <label>Ver caixa de</label>
       <select class="select-input" id="filtro-mes"></select>
@@ -397,6 +399,11 @@
   });
 
   carregarFinanceiro();
+
+  // --- A receber (alerta de vencimentos) ---
+  import('./js/receber-ui.js?v=1').then(m => m.iniciarReceber({
+    supabase, tenant, area: document.getElementById('area-receber'), aoMudarCaixa: carregarFinanceiro,
+  })).catch(err => console.error('A receber:', err));
 </script>
 
 </body>
